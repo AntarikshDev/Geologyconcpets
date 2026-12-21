@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { faculty } from '@/data/faculty';
+import { personSchemas } from '@/lib/schema';
+---
+<Base title="Faculty | IISER Kolkata Alumni and National Toppers" description="Meet the Geology Concepts faculty: Harsh V. Dwivedi (NET AIR 1, GATE AIR 25), Sagar Damania (NET AIR 3) and Sukanya A. (UPSC CGSE AIR 2), all toppers who now teach." schema={personSchemas()} breadcrumbs={[{ name: 'Faculty', url: '/faculty/' }]}>
+  <PageHero eyebrow="Faculty" title="Taught by people who" accent="topped these exams." lead="Our faculty have sat the same papers you are preparing for, and finished at the top." tone="#3a1208" />
+  <div class="mx-auto max-w-7xl space-y-8 px-5 lg:px-8">
+    {faculty.map((f, i) => (
+      <article id={f.slug} class="specimen grid scroll-mt-24 gap-0 overflow-hidden md:grid-cols-[360px_1fr]">
+        <Image src={f.photo} alt={f.name} widths={[360, 720]} sizes="(min-width:768px) 360px, 100vw" class="h-full max-h-[460px] w-full object-cover object-top" loading={i === 0 ? 'eager' : 'lazy'} />
+        <div class="relative p-7 md:p-10">
+          <p class="eyebrow">{f.stratum}</p>
+          <h2 class="display mt-2 text-4xl md:text-5xl">{f.name}</h2>
+          <p class="mt-1 text-[#ffb68a]">{f.role}</p>
+          <p class="mt-4 text-sm text-slate">{f.education}</p>
+          <ul class="mt-4 flex flex-wrap gap-2">{f.credentials.map((c) => <li class="rounded-full border border-white/15 px-3 py-1 font-mono text-xs">{c}</li>)}</ul>
+          <p class="mt-6 max-w-2xl leading-relaxed text-[#d8dee6]">{f.bio}</p>
+          {f.sameAs.length > 0 && <a href={f.sameAs[0]} rel="noopener me" class="mt-5 inline-block text-sm text-sky hover:underline">LinkedIn profile →</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+  <CtaBand title="Learn from them, free, for five days." />
+</Base>

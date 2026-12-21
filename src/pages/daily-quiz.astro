@@ -1,0 +1,20 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import DailyQuiz from '@/components/islands/DailyQuiz';
+import { mohsBadges } from '@/data/quiz';
+import { site } from '@/data/site';
+import { orgId } from '@/lib/schema';
+const schema = { '@type': 'Quiz', name: 'Daily Core Sample: geology quiz', description: 'Five exam-pattern geology questions every day for IIT-JAM, GATE, CSIR-NET and UPSC CGSE aspirants.', educationalLevel: 'Undergraduate', isAccessibleForFree: true, provider: { '@id': orgId }, url: `${site.url}/daily-quiz/` };
+---
+<Base title="Daily Geology Quiz for JAM, GATE, NET and UPSC CGSE" description="Five free exam-pattern geology questions every day, with negative marking, solutions and streak badges from Talc to Diamond. New quiz at midnight IST." schema={schema} breadcrumbs={[{ name: 'Daily quiz', url: '/daily-quiz/' }]}>
+  <PageHero eyebrow="Daily Core Sample" title="Drill a fresh core" accent="every day." lead="Five questions, six minutes, exam marking. Keep your streak alive to climb the Mohs scale from Talc to Diamond." tone="#3a1208" />
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_300px] lg:px-8">
+    <DailyQuiz client:load />
+    <aside>
+      <h2 class="display text-2xl">Streak badges</h2>
+      <ol class="mt-4 space-y-1.5 text-sm">{mohsBadges.map((b, i) => <li class="flex justify-between rounded-lg border border-white/10 px-3 py-2"><span><span class="font-mono text-slate">{i + 1}</span> {b.name}</span><span class="text-slate">{b.day} day{b.day > 1 ? 's' : ''}</span></li>)}</ol>
+      <p class="mt-4 text-xs text-slate">Want full mocks? Our test series on the <a class="text-sky underline" href={site.lmsStore} rel="noopener">LMS</a> follows the exact exam pattern.</p>
+    </aside>
+  </div>
+</Base>

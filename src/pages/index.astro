@@ -1,0 +1,350 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Layer from '@/components/sections/Layer.astro';
+import Unconformity from '@/components/sections/Unconformity.astro';
+import EarthHero from '@/components/islands/EarthHero';
+import PlateTectonics from '@/components/islands/PlateTectonics';
+import DailyQuiz from '@/components/islands/DailyQuiz';
+import DemoForm from '@/components/islands/DemoForm';
+import { site } from '@/data/site';
+import { exams } from '@/data/exams';
+import { faculty } from '@/data/faculty';
+import { results, testimonials } from '@/data/results';
+import { atlas } from '@/lib/atlas';
+import { organizationSchema, websiteSchema, personSchemas } from '@/lib/schema';
+
+const founder = faculty[0];
+const recordYears = [2026, 2025, 2024, 2023, 2022, 2021];
+const byYear = recordYears.map((y) => ({ y, list: results.filter((r) => r.year === y).sort((a, b) => a.rank - b.rank) }));
+const atlasPicks = ['dharwar-craton', 'anderson-s-theory-of-faulting', 'foraminifera', 'types-of-volcanoes', 'karst-topography', 'bragg-s-law']
+  .map((s) => atlas.find((a) => a.slug === s)).filter(Boolean).concat(atlas.slice(0, 6)).slice(0, 6) as typeof atlas;
+const rockPatterns: Record<string, string> = {
+  Sandstone: 'pat-sand', Limestone: 'pat-lime', Shale: 'pat-shale', Granite: 'pat-granite', Basalt: 'pat-basalt',
+};
+const method = [
+  { k: 'Live classes', d: 'Interactive evening classes that build every topic from first principles.' },
+  { k: 'Recorded lectures', d: 'Every class on the LMS to rewatch at your pace.' },
+  { k: 'Notes and mind maps', d: 'Crisp PDFs and one-page maps for fast revision.' },
+  { k: 'PYQs with logic', d: 'Previous-year questions solved for the why, not just the answer.' },
+  { k: 'Test series', d: 'Sectional and full mocks in the real exam pattern, with analysis.' },
+  { k: 'Mentorship', d: 'One-to-one doubt solving, strategy and interview guidance.' },
+];
+---
+<Base
+  title="Geology Concepts | IIT-JAM, GATE, CSIR-NET and UPSC CGSE Geology Coaching"
+  description="Concept-first geology coaching by IISER Kolkata alumni for IIT-JAM, GATE, CSIR-NET Earth Science, UPSC CGSE and BARC OCES. AIR 2 in UPSC CGSE in 2024 and 2025. Book a free 5-day demo."
+  schema={[organizationSchema(), websiteSchema(), ...personSchemas()]}
+>
+  <!-- DEPTH GAUGE: tells the visitor where in the Earth they are -->
+  <aside class="pointer-events-none fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 xl:block" aria-hidden="true">
+    <div class="flex items-center gap-3">
+      <div class="relative h-56 w-1 overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
+      <div class="font-mono text-[11px] leading-5 text-slate"><p data-gauge-depth class="text-quartz">0 km</p><p data-gauge-name>Surface</p></div>
+    </div>
+  </aside>
+
+  <!-- 0. SURFACE AND ATMOSPHERE: the hero -->
+  <Layer id="surface" depth="0" name="Surface" class="min-h-[100svh] overflow-hidden" label="Introduction">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#0e2a44_0%,#07090d_60%)]"></div>
+    <div class="absolute inset-0 opacity-50 [background-image:radial-gradient(1px_1px_at_20%_30%,#fff8,transparent),radial-gradient(1px_1px_at_80%_10%,#fff6,transparent),radial-gradient(1px_1px_at_60%_70%,#fff5,transparent),radial-gradient(1.5px_1.5px_at_35%_80%,#fff6,transparent),radial-gradient(1px_1px_at_90%_60%,#fff7,transparent)]"></div>
+    <div class="absolute inset-y-0 right-[-35%] w-[130%] opacity-60 md:right-[-12%] md:w-[66%] md:opacity-100" data-hero-globe>
+      <EarthHero client:only="react" />
+    </div>
+    <div class="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-5 pb-16 pt-28 lg:px-8">
+      <p class="eyebrow" data-rise>IIT-JAM &middot; GATE &middot; CSIR-NET &middot; UPSC CGSE &middot; BARC OCES</p>
+      <h1 class="display mt-5 max-w-3xl text-[clamp(3rem,8.5vw,7.5rem)]" data-rise>
+        Understand <span class="grad-text">the Earth.</span><br />Crack <span class="magma-text">the exam.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate" data-rise>
+        Concept-first geology coaching by IISER Kolkata alumni. Live classes, recorded courses and test series behind <strong class="text-quartz">AIR 2 in UPSC CGSE two years running</strong>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3" data-rise>
+        <a href="/free-demo/" class="btn btn-magma">Book a free 5-day demo</a>
+        <a href="/courses/" class="btn btn-ghost">Explore courses</a>
+      </div>
+      <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 md:grid-cols-4" data-rise>
+        <div><dt class="eyebrow">UPSC CGSE</dt><dd class="display mt-1 text-4xl">AIR 2</dd><dd class="text-xs text-slate">2024 and 2025</dd></div>
+        <div><dt class="eyebrow">CGSE 2025</dt><dd class="display mt-1 text-4xl"><span data-count="14">14</span></dd><dd class="text-xs text-slate">selections</dd></div>
+        <div><dt class="eyebrow">IIT-JAM 2026</dt><dd class="display mt-1 text-4xl">5 &middot; 6 &middot; 7</dd><dd class="text-xs text-slate">AIRs</dd></div>
+        <div><dt class="eyebrow">Founder</dt><dd class="display mt-1 text-4xl">NET AIR 1</dd><dd class="text-xs text-slate">GATE AIR 25</dd></div>
+      </dl>
+      <a href="#horizons" class="mt-16 inline-flex items-center gap-3 text-sm text-slate hover:text-quartz" data-rise>
+        <span class="relative grid h-10 w-6 place-items-start justify-center rounded-full border border-white/25 pt-2"><span class="h-2 w-1 animate-bounce rounded bg-quartz"></span></span>
+        Scroll to descend into the Earth
+      </a>
+    </div>
+  </Layer>
+
+  <Unconformity from="#07090d" to="#1a140e" />
+
+  <!-- 1. SOIL HORIZONS: why us -->
+  <Layer id="horizons" depth="2" name="Soil horizons" class="bg-[#1a140e] py-24" label="Why Geology Concepts">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 1 &middot; Soil horizons &middot; 0 to 2 m</p>
+      <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Good soil grows <span class="text-sandstone">toppers.</span></h2>
+      <p class="mt-4 max-w-2xl text-slate">{site.promise} Three horizons, the same way a healthy soil profile builds up from the surface down.</p>
+      <div class="mt-12 overflow-hidden rounded-3xl border border-white/10">
+        {[
+          { h: 'O', c: '#2b2116', t: 'Concepts', d: 'Every topic is built from first principles with diagrams, models and real rocks, so it stays with you for life, not just till the exam.' },
+          { h: 'A', c: '#3a2b1b', t: 'Clarity', d: 'Faculty who topped these exams themselves (NET AIR 1, NET AIR 3, CGSE AIR 2) explain the why behind every PYQ.' },
+          { h: 'B', c: '#4d3a24', t: 'Confidence', d: 'Exam-pattern tests, honest analysis and mentors one message away. You walk into the exam hall having seen it all before.' },
+        ].map((x) => (
+          <div class="group relative grid gap-4 border-b border-black/30 px-6 py-8 transition-colors last:border-0 md:grid-cols-[120px_220px_1fr] md:items-center md:px-10" style={`background:${x.c}`} data-reveal>
+            <span class="display text-6xl text-white/15 transition-colors group-hover:text-sandstone/60">{x.h}</span>
+            <h3 class="display text-3xl">{x.t}</h3>
+            <p class="max-w-2xl leading-relaxed text-[#d8cdbb]">{x.d}</p>
+            <svg class="pointer-events-none absolute right-6 top-1/2 hidden h-16 w-40 -translate-y-1/2 opacity-20 md:block" viewBox="0 0 160 64" aria-hidden="true"><path d="M10 0C14 20 6 30 18 64M50 0C46 18 58 34 48 64M96 0C100 24 88 36 100 64M140 0C136 16 148 40 138 64" stroke="#e8d2a6" fill="none" stroke-width="1.5"/></svg>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Layer>
+
+  <Unconformity from="#1a140e" to="#0f1219" />
+
+  <!-- 2. SEDIMENTARY STRATA: exam tracks -->
+  <Layer id="strata" depth="1200" name="Sedimentary strata" class="bg-[#0f1219] py-24" label="Exam courses">
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <pattern id="pat-sand" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#c99a52"/><circle cx="4" cy="5" r="1.2" fill="#e8c88a"/><circle cx="12" cy="11" r="1" fill="#8a6a38"/><circle cx="15" cy="3" r=".8" fill="#f2deb0"/></pattern>
+        <pattern id="pat-lime" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9fb0bd"/><path d="M0 10H40M20 0V10M0 10V20M40 10V20" stroke="#7d8e9b" stroke-width="1"/></pattern>
+        <pattern id="pat-shale" width="30" height="8" patternUnits="userSpaceOnUse"><rect width="30" height="8" fill="#68755a"/><path d="M0 3H18M8 6H30" stroke="#4f5a43" stroke-width="1"/></pattern>
+        <pattern id="pat-granite" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#cf8f7f"/><path d="M3 4l3 2-2 3zM14 12l4 1-1 4zM18 3l2 3-3 1z" fill="#2a2025"/><rect x="8" y="16" width="4" height="3" fill="#f3e6e0"/></pattern>
+        <pattern id="pat-basalt" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#4b525c"/><path d="M0 11l6-11h14l6 11-6 11H6z" fill="none" stroke="#353a42" stroke-width="1.5"/></pattern>
+      </defs>
+    </svg>
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 2 &middot; Sedimentary strata &middot; down to 1.2 km</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Pick your <span class="grad-text">bed.</span></h2>
+        <p class="max-w-md text-slate">Five exams, five beds of rock. Pull one out like a drill core to see what it holds.</p>
+      </div>
+      <ul class="mt-12 overflow-hidden rounded-3xl border border-white/10">
+        {exams.map((e) => (
+          <li class="border-b border-black/40 last:border-0">
+            <a href={`/${e.slug}/`} class="group relative block overflow-hidden" data-reveal>
+              <svg class="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:translate-x-6" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill={`url(#${rockPatterns[e.rock]})`}/></svg>
+              <div class="absolute inset-0 bg-gradient-to-r from-basalt-950/95 via-basalt-950/80 to-basalt-950/30 transition-all duration-500 group-hover:via-basalt-950/70"></div>
+              <div class="relative grid gap-3 px-6 py-7 md:grid-cols-[260px_1fr_auto] md:items-center md:px-10">
+                <div><p class="font-mono text-[11px] uppercase tracking-widest" style={`color:${e.color}`}>{e.rock}</p><h3 class="display mt-1 text-3xl md:text-4xl">{e.short}</h3></div>
+                <p class="max-w-xl text-sm leading-relaxed text-slate transition-colors group-hover:text-quartz">{e.who} {e.whyUs[0]}.</p>
+                <span class="inline-flex items-center gap-2 text-sm font-semibold text-quartz">Explore <span class="transition-transform group-hover:translate-x-1">&rarr;</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Layer>
+
+  <Unconformity from="#0f1219" to="#191510" />
+
+  <!-- 3. THE FOSSIL RECORD: results -->
+  <Layer id="fossils" depth="3500" name="Fossil record" class="bg-[#191510] py-24" label="Results">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 3 &middot; The fossil record &middot; every year preserved</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Results, <span class="text-sandstone">set in stone.</span></h2>
+        <a href="/results/" class="btn btn-ghost">See all results</a>
+      </div>
+      <div class="mt-12 space-y-px overflow-hidden rounded-3xl border border-white/10 bg-black/40">
+        {byYear.map(({ y, list }, i) => (
+          <div class="relative grid gap-4 px-6 py-6 md:grid-cols-[120px_1fr] md:px-10" style={`background:linear-gradient(90deg, hsl(${32 - i * 3} ${28 - i * 2}% ${17 - i * 1.4}%), hsl(${30 - i * 3} ${22 - i * 2}% ${13 - i}%))`} data-reveal>
+            <p class="display text-4xl text-sandstone/80">{y}</p>
+            <ul class="flex flex-wrap gap-2">
+              {list.slice(0, 10).map((r) => (
+                <li class="group relative">
+                  <span tabindex="0" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/25 py-1 pl-1.5 pr-3 text-sm transition hover:border-sandstone/60 focus:border-sandstone/60">
+                    <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0 transition-transform duration-500 group-hover:rotate-180" aria-hidden="true"><path d="M12 12m0 0a1.5 1.5 0 1 1 1.5 1.5a3 3 0 1 1-3-3a4.5 4.5 0 1 1 4.5 4.5a6 6 0 1 1-6-6a7.5 7.5 0 1 1 7.5 7.5" fill="none" stroke="#e8d2a6" stroke-width="1.3"/></svg>
+                    <span class="font-medium">{r.name}</span>
+                    <span class="font-mono text-xs text-sandstone">AIR {r.rank}</span>
+                    <span class="hidden text-xs text-slate sm:inline">{r.exam}{r.post ? `, ${r.post}` : ''}</span>
+                  </span>
+                </li>
+              ))}
+              {list.length > 10 && <li class="self-center text-xs text-slate">+{list.length - 10} more</li>}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-xs text-slate">Each ammonite is a real Geology Concepts student. Year shown is the result year.</p>
+    </div>
+  </Layer>
+
+  <Unconformity from="#191510" to="#141020" />
+
+  <!-- 4. METAMORPHIC ZONE: how we teach, as a P-T path -->
+  <Layer id="method" depth="20000" name="Metamorphic zone" class="overflow-hidden bg-[#141020] py-24" label="How we teach">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 4 &middot; Metamorphic zone &middot; 20 km, 500 &deg;C</p>
+      <h2 class="display mt-3 max-w-4xl text-5xl md:text-6xl">Pressure, applied right, <span class="text-[#b49cff]">turns students into toppers.</span></h2>
+      <p class="mt-4 max-w-2xl text-slate">Like a rock on a prograde pressure-temperature path, each stage of our program adds heat and pressure in the right order. Scroll to follow the path.</p>
+      <div class="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        <svg viewBox="0 0 600 420" class="w-full" role="img" aria-label="Pressure-temperature path through six stages of the Geology Concepts method">
+          <defs><linearGradient id="pt-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a0f4"/><stop offset=".5" stop-color="#b49cff"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs>
+          <g stroke="#ffffff22"><path d="M60 20V380H580"/>{[1,2,3,4,5].map((i) => <path d={`M60 ${20 + i * 72}H580`} stroke-dasharray="3 6"/>)}</g>
+          <text x="580" y="404" text-anchor="end" fill="#9aa6b4" font-size="12" font-family="JetBrains Mono">Temperature &rarr; (practice)</text>
+          <text x="20" y="200" fill="#9aa6b4" font-size="12" font-family="JetBrains Mono" transform="rotate(-90 20 200)" text-anchor="middle">Pressure &darr; (depth of concepts)</text>
+          <path data-pt-path d="M80 60 C160 70 200 120 240 170 S330 250 380 260 S500 250 560 300" fill="none" stroke="url(#pt-grad)" stroke-width="4" stroke-linecap="round"/>
+          {[[80,60],[170,90],[240,170],[330,240],[440,262],[560,300]].map(([x, y], i) => (
+            <g data-pt-dot style="opacity:.25"><circle cx={x} cy={y} r="9" fill="#141020" stroke="#eef1f4" stroke-width="2"/><text x={x} y={y + 4} text-anchor="middle" font-size="10" fill="#eef1f4" font-weight="700">{i + 1}</text></g>
+          ))}
+        </svg>
+        <ol class="space-y-3">
+          {method.map((m, i) => (
+            <li class="specimen flex gap-4 p-4" data-pt-item style="opacity:.35">
+              <span class="display text-3xl text-[#b49cff]">{i + 1}</span>
+              <div><h3 class="font-semibold">{m.k}</h3><p class="text-sm text-slate">{m.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Layer>
+
+  <Unconformity from="#141020" to="#1a0805" />
+
+  <!-- 5. MAGMA CHAMBER: the mentor -->
+  <Layer id="mentor" depth="60000" name="Magma chamber" class="relative overflow-hidden bg-[#1a0805] py-28" label="Founder">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_110%,#ff6a1a55,transparent_60%)]"></div>
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      {Array.from({ length: 18 }, (_, i) => (
+        <span class="absolute bottom-[-20px] rounded-full bg-[#ff8a3d]" style={`left:${(i * 53) % 100}%;width:${6 + (i % 5) * 4}px;height:${6 + (i % 5) * 4}px;opacity:${0.15 + (i % 4) * 0.08};animation:rise ${9 + (i % 6) * 2}s linear ${-(i * 1.3)}s infinite`}></span>
+      ))}
+    </div>
+    <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[420px_1fr] lg:items-center lg:px-8">
+      <div class="relative mx-auto w-full max-w-sm" data-reveal>
+        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-magma/60 to-transparent blur-2xl"></div>
+        <Image src={founder.photo} alt={`${founder.name}, founder of Geology Concepts`} widths={[360, 540, 720]} sizes="(min-width: 1024px) 420px, 90vw" class="relative aspect-[4/5] w-full rounded-[2rem] border border-white/15 object-cover object-top" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">Layer 5 &middot; Magma chamber &middot; where it all rises from</p>
+        <h2 class="display mt-3 text-5xl md:text-6xl">{founder.name}</h2>
+        <p class="mt-2 text-lg text-[#ffb68a]">{founder.role} &middot; IISER Kolkata</p>
+        <ul class="mt-6 flex flex-wrap gap-2">{founder.credentials.map((c) => <li class="rounded-full border border-[#ff8a3d55] bg-[#ff6a1a14] px-4 py-1.5 font-mono text-sm">{c}</li>)}</ul>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#e9d6cc]">{founder.bio}</p>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+          {faculty.slice(1).map((f) => (
+            <a href={`/faculty/#${f.slug}`} class="specimen flex items-center gap-4 p-4 hover:border-[#ff8a3d55]">
+              <Image src={f.photo} alt={f.name} width={72} height={72} class="h-16 w-16 rounded-full object-cover object-top" loading="lazy" />
+              <div><p class="font-semibold">{f.name}</p><p class="text-xs text-slate">{f.credentials.join(' · ')}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <style>@keyframes rise { from { transform: translateY(0) scale(1); } to { transform: translateY(-110vh) scale(.4); } }</style>
+  </Layer>
+
+  <Unconformity from="#1a0805" to="#0c1017" />
+
+  <!-- 6. MANTLE CONVECTION: Geo Lab -->
+  <Layer id="geolab" depth="660000" name="Mantle convection" class="bg-basalt-900 py-24" label="Geo Lab">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 6 &middot; Mantle convection &middot; 660 km</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Don't just read it. <span class="magma-text">Move it.</span></h2>
+        <a href="/geo-lab/" class="btn btn-ghost">Open the Geo Lab</a>
+      </div>
+      <p class="mt-4 max-w-2xl text-slate">Drag the plates below. Convection in the mantle drives every mountain, trench and volcano on Earth, and now it is in your hands.</p>
+      <div class="mt-10"><PlateTectonics client:visible /></div>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[['Fold and Fault Lab', '/geo-lab/fold-and-fault/'], ['Earthquake Wave Race', '/geo-lab/earthquake-waves/'], ['Rock Cycle Sandbox', '/geo-lab/rock-cycle/'], ['Mineral Detective', '/geo-lab/mineral-detective/']].map(([t, h]) => (
+          <a href={h} class="specimen flex items-center justify-between p-5 hover:border-white/30"><span class="font-semibold">{t}</span><span class="text-magma">&rarr;</span></a>
+        ))}
+      </div>
+    </div>
+  </Layer>
+
+  <Unconformity from="#0c1017" to="#1b0d06" />
+
+  <!-- 7. OUTER CORE: daily quiz, atlas and voices -->
+  <Layer id="outer-core" depth="2900000" name="Outer core" class="relative overflow-hidden bg-[#1b0d06] py-24" label="Daily quiz and concept atlas">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#ff6a1a22,transparent_60%)]"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <p class="eyebrow">Layer 7 &middot; Outer core &middot; 2,900 km, liquid iron</p>
+      <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">A fresh core sample, <span class="magma-text">every day.</span></h2>
+      <div class="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+        <DailyQuiz client:visible compact />
+        <div>
+          <div class="flex items-end justify-between"><h3 class="display text-3xl">Concept Atlas</h3><a href="/atlas/" class="text-sm text-sky hover:underline">{atlas.length} diagrams &rarr;</a></div>
+          <div class="mt-4 grid grid-cols-3 gap-2">
+            {atlasPicks.map((a) => (
+              <a href={`/atlas/#${a.slug}`} class="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white">
+                <Image src={a.image} alt={a.title} width={240} height={240} class="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+                <span class="absolute inset-x-0 bottom-0 bg-basalt-950/85 px-2 py-1 text-[11px] leading-tight">{a.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="relative mt-16 overflow-hidden" aria-label="What students say">
+        <div class="flex w-max gap-4 [animation:drift_60s_linear_infinite] hover:[animation-play-state:paused]">
+          {[...testimonials, ...testimonials].map((t, i) => (
+            <figure class="specimen w-[340px] shrink-0 p-5" aria-hidden={i >= testimonials.length ? 'true' : undefined}>
+              <blockquote class="text-sm leading-relaxed text-[#e9d6cc]">&ldquo;{t.quote}&rdquo;</blockquote>
+              <figcaption class="mt-3 text-xs"><span class="font-semibold text-quartz">{t.name}</span><br /><span class="text-slate">{t.tag}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Layer>
+
+  <!-- 8. INNER CORE: final call -->
+  <Layer id="core" depth="6371000" name="Inner core" class="relative overflow-hidden py-28" label="Book a free demo">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,#ffd27a_0%,#ff6a1a_18%,#7a1a08_40%,#07090d_72%)] opacity-90"></div>
+    <div class="relative mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2 lg:items-center lg:px-8">
+      <div>
+        <p class="eyebrow !text-[#ffe2b8]">Layer 8 &middot; Inner core &middot; 6,371 km, 5,400 &deg;C</p>
+        <h2 class="display mt-3 text-5xl text-white md:text-7xl">You've reached the core.</h2>
+        <p class="mt-5 max-w-md text-lg text-[#ffe9d2]">Now start your own journey. Attend five days of live classes free, meet the faculty, and decide after.</p>
+        <p class="mt-6 text-sm text-[#ffe2b8]">Prefer to talk? <a class="underline" href={site.whatsapp} rel="noopener">WhatsApp us</a> or write to <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <DemoForm client:visible />
+    </div>
+  </Layer>
+</Base>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero entrance
+  if (!reduce) gsap.from('[data-rise]', { y: 28, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.1 });
+
+  // Descent: drives the globe dive and the depth gauge
+  ScrollTrigger.create({ trigger: '#surface', start: 'top top', end: 'bottom top', scrub: true, onUpdate: (s) => { window.__descent = s.progress; } });
+  if (!reduce) gsap.to('[data-hero-globe]', { yPercent: 25, scale: 1.35, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: '#surface', start: 'top top', end: 'bottom top', scrub: true } });
+
+  const gauge = document.querySelector('[data-gauge]') as HTMLElement;
+  const gDepth = document.querySelector('[data-gauge-depth]') as HTMLElement;
+  const gName = document.querySelector('[data-gauge-name]') as HTMLElement;
+  const layers = [...document.querySelectorAll<HTMLElement>('[data-layer]')];
+  const fmt = (m: number) => (m < 1000 ? `${m} m` : `${Math.round(m / 1000).toLocaleString('en-IN')} km`);
+  layers.forEach((el, i) => ScrollTrigger.create({
+    trigger: el, start: 'top 55%', end: 'bottom 55%',
+    onToggle: (s) => { if (s.isActive) { gDepth.textContent = fmt(+el.dataset.depth!); gName.textContent = el.dataset.name!; gauge.style.transform = `scaleY(${(i + 1) / layers.length})`; } },
+  }));
+  gauge.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+
+  // Rock layers settle in like sediment
+  if (!reduce) gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => gsap.from(el, { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+
+  // P-T path draws as you scroll, and each stage lights up
+  const path = document.querySelector<SVGPathElement>('[data-pt-path]');
+  if (path) {
+    const L = path.getTotalLength(); path.style.strokeDasharray = `${L}`; path.style.strokeDashoffset = `${L}`;
+    const dots = gsap.utils.toArray<SVGGElement>('[data-pt-dot]'), items = gsap.utils.toArray<HTMLElement>('[data-pt-item]');
+    ScrollTrigger.create({ trigger: '#method', start: 'top 70%', end: 'bottom 70%', scrub: 0.5, onUpdate: (s) => {
+      path.style.strokeDashoffset = `${L * (1 - s.progress)}`;
+      const k = Math.floor(s.progress * 6.2);
+      dots.forEach((d, i) => (d.style.opacity = i < k ? '1' : '.25'));
+      items.forEach((d, i) => (d.style.opacity = i < k ? '1' : '.35'));
+    } });
+    if (reduce) { path.style.strokeDashoffset = '0'; dots.forEach((d) => (d.style.opacity = '1')); items.forEach((d) => (d.style.opacity = '1')); }
+  }
+</script>

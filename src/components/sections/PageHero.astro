@@ -1,0 +1,17 @@
+---
+interface Props { eyebrow: string; title: string; accent?: string; lead?: string; tone?: string }
+const { eyebrow, title, accent, lead, tone = '#0e2a44' } = Astro.props;
+---
+<section class="relative overflow-hidden pb-16 pt-36">
+  <div class="absolute inset-0" style={`background:radial-gradient(ellipse at 75% 0%, ${tone} 0%, #07090d 65%)`}></div>
+  <svg class="absolute inset-x-0 bottom-0 h-40 w-full opacity-40" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C240 70 420 110 720 88 S1200 60 1440 84 V160 H0Z" fill="#141a24"/>
+    <path d="M0 120 C300 104 520 136 820 118 S1240 100 1440 116 V160 H0Z" fill="#0f141c"/>
+  </svg>
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="display mt-4 max-w-4xl text-[clamp(2.6rem,6vw,5.5rem)]">{title} {accent && <span class="grad-text">{accent}</span>}</h1>
+    {lead && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate">{lead}</p>}
+    <slot />
+  </div>
+</section>

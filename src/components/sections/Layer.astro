@@ -1,0 +1,7 @@
+---
+interface Props { id: string; depth: string; name: string; class?: string; label?: string }
+const { id, depth, name, class: cls = '', label } = Astro.props;
+---
+<section id={id} data-layer data-depth={depth} data-name={name} aria-label={label ?? name} class={`relative ${cls}`}>
+  <slot />
+</section>

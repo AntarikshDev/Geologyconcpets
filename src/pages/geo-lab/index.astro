@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PlateTectonics from '@/components/islands/PlateTectonics';
+import { labs } from '@/data/labs';
+import { site } from '@/data/site';
+const schema = { '@type': 'ItemList', name: 'Geo Lab: interactive geology simulations', itemListElement: labs.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/geo-lab/${l.slug}/`, name: l.title })) };
+---
+<Base title="Geo Lab: Free Interactive Geology Simulations and Games" description="Free interactive geology simulations: plate tectonics, folds and faults, seismic waves, the rock cycle and a mineral identification game. Built for JAM, GATE, NET and UPSC aspirants." schema={schema} breadcrumbs={[{ name: 'Geo Lab', url: '/geo-lab/' }]}>
+  <PageHero eyebrow="The field laboratory" title="Play with the Earth." accent="Learn for the exam." lead="Every simulation is tied to a syllabus topic and ends with the exam tip you need. Free, no login." tone="#3a1208" />
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <PlateTectonics client:visible />
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {labs.map((l) => (
+        <a href={`/geo-lab/${l.slug}/`} class="specimen group p-6 hover:border-white/30">
+          <p class="relative eyebrow">{l.kind} · {l.exams}</p>
+          <h2 class="relative display mt-2 text-3xl">{l.title}</h2>
+          <p class="relative mt-2 text-sm text-slate">{l.description}</p>
+          <span class="relative mt-4 inline-block text-sm font-semibold text-magma">Open <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-8 text-sm text-slate">Coming next: River and Delta Builder, Groundwater Tank, Bowen's Reaction Series, Polarising Microscope and a 3D map of India's cratons.</p>
+  </div>
+</Base>

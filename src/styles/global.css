@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@theme {
+  --color-basalt-950: #07090d;
+  --color-basalt-900: #0c1017;
+  --color-basalt-800: #141a24;
+  --color-basalt-700: #1f2733;
+  --color-basalt-600: #2c3644;
+  --color-sky: #00a0f4;
+  --color-olivine: #00c048;
+  --color-magma: #ff6a1a;
+  --color-magma-deep: #d6331b;
+  --color-sandstone: #e8d2a6;
+  --color-quartz: #eef1f4;
+  --color-slate: #9aa6b4;
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-basalt-950); color: var(--color-quartz); scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+::selection { background: var(--color-magma); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
+
+.display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.95; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-slate); }
+.grad-text { background: linear-gradient(90deg, var(--color-sky), var(--color-olivine)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.magma-text { background: linear-gradient(90deg, #ffb347, var(--color-magma), var(--color-magma-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Rock-hammer button */
+.btn { display: inline-flex; align-items: center; gap: .6rem; border-radius: 999px; padding: .85rem 1.4rem; font-weight: 650; transition: transform .15s cubic-bezier(.3,1.6,.5,1), box-shadow .2s, background .2s; position: relative; }
+.btn:active { transform: translateY(2px) scale(.98); }
+.btn-magma { background: linear-gradient(180deg, #ff8a3d, var(--color-magma-deep)); color: #fff; box-shadow: 0 0 0 1px #ff9a5a55 inset, 0 10px 30px -10px #ff6a1acc; }
+.btn-magma:hover { box-shadow: 0 0 0 1px #ffc49a88 inset, 0 14px 40px -8px #ff6a1aee; transform: translateY(-1px); }
+.btn-ghost { border: 1px solid #ffffff2a; color: var(--color-quartz); background: #ffffff08; backdrop-filter: blur(6px); }
+.btn-ghost:hover { border-color: var(--color-sky); background: #00a0f414; }
+
+/* Hand-specimen card */
+.specimen { position: relative; border-radius: 1.25rem; background: linear-gradient(160deg, #1b2230, #0f141c); border: 1px solid #ffffff12; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; transform-style: preserve-3d; }
+.specimen::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .35; mix-blend-mode: overlay; pointer-events: none; }
+.specimen:hover { border-color: #ffffff30; }
+
+/* Unconformity divider */
+.unconformity { display: block; width: 100%; height: 48px; }
+
+/* Grain texture used across rock surfaces */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+
+/* Drill-core scroll progress */
+.drill-core { position: fixed; right: 10px; top: 50%; translate: 0 -50%; width: 6px; height: 40vh; border-radius: 6px; background: #ffffff12; z-index: 40; overflow: hidden; }
+.drill-core > span { position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--p, 0)); background: linear-gradient(180deg, #c9b38a, #a1745a 25%, #6b7b62 45%, #7c5b9a 65%, #ff6a1a 85%, #ffd27a); }
+@media (max-width: 768px) { .drill-core { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+.prose-rock p { color: #c9d1da; line-height: 1.75; margin: 0 0 1rem; }
+.prose-rock h2 { font-family: var(--font-display); text-transform: uppercase; font-size: 2rem; margin: 2.5rem 0 1rem; }
+.prose-rock ul { list-style: disc; padding-left: 1.25rem; color: #c9d1da; }
+.prose-rock li { margin: .35rem 0; }
+
+@keyframes settle { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }

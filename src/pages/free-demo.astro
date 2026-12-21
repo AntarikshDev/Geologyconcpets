@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import DemoForm from '@/components/islands/DemoForm';
+import { site } from '@/data/site';
+---
+<Base title="Book a Free 5-Day Demo Class" description="Attend five days of live Geology Concepts classes for free. IIT-JAM, GATE, CSIR-NET, UPSC CGSE and BARC OCES. Meet the faculty, then decide." breadcrumbs={[{ name: 'Free demo', url: '/free-demo/' }]}>
+  <section class="relative min-h-[100svh] overflow-hidden pb-20 pt-32">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_70%,#ff6a1a55,#7a1a0822_35%,transparent_60%)]"></div>
+    <div class="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2 lg:items-center lg:px-8">
+      <div>
+        <p class="eyebrow">Sample collection</p>
+        <h1 class="display mt-4 text-[clamp(2.8rem,6vw,5rem)]">Five days of live classes. <span class="magma-text">Free.</span></h1>
+        <ul class="mt-8 space-y-3 text-slate">
+          <li>• Sit in on real live classes with the regular batch</li>
+          <li>• Concept-based MCQs and PYQ discussion at exam level</li>
+          <li>• Meet the faculty and ask anything about your preparation</li>
+          <li>• No payment, no card. Decide after day five.</li>
+        </ul>
+        <p class="mt-8 text-sm text-slate">Rather talk first? <a class="text-sky underline" href={site.whatsapp} rel="noopener">WhatsApp us</a> or join our <a class="text-sky underline" href={site.social.telegram} rel="noopener">Telegram channel</a>.</p>
+      </div>
+      <DemoForm client:load />
+    </div>
+  </section>
+</Base>

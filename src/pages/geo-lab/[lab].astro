@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import PlateTectonics from '@/components/islands/PlateTectonics';
+import FoldFault from '@/components/islands/FoldFault';
+import SeismicWaves from '@/components/islands/SeismicWaves';
+import RockCycle from '@/components/islands/RockCycle';
+import MineralDetective from '@/components/islands/MineralDetective';
+import { labs } from '@/data/labs';
+import { site } from '@/data/site';
+import { orgId } from '@/lib/schema';
+export function getStaticPaths() { return labs.map((l) => ({ params: { lab: l.slug }, props: { l } })); }
+const { l } = Astro.props as { l: (typeof labs)[number] };
+const others = labs.filter((x) => x.slug !== l.slug);
+const schema = { '@type': 'LearningResource', name: l.title, description: l.description, learningResourceType: l.kind === 'Game' ? 'Game' : 'Simulation', educationalLevel: 'Undergraduate', teaches: l.topic, isAccessibleForFree: true, provider: { '@id': orgId }, url: `${site.url}/geo-lab/${l.slug}/`, inLanguage: 'en-IN' };
+---
+<Base title={`${l.title}: Interactive ${l.topic}`} description={l.description} schema={schema} breadcrumbs={[{ name: 'Geo Lab', url: '/geo-lab/' }, { name: l.title, url: `/geo-lab/${l.slug}/` }]}>
+  <PageHero eyebrow={`Geo Lab · ${l.kind} · ${l.exams}`} title={l.title} lead={l.description} tone="#3a1208" />
+  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+    {l.slug === 'plate-tectonics' && <PlateTectonics client:load />}
+    {l.slug === 'fold-and-fault' && <FoldFault client:load />}
+    {l.slug === 'earthquake-waves' && <SeismicWaves client:load />}
+    {l.slug === 'rock-cycle' && <RockCycle client:load />}
+    {l.slug === 'mineral-detective' && <MineralDetective client:load />}
+    <nav aria-label="More simulations" class="mt-12">
+      <p class="eyebrow mb-3">More in the Geo Lab</p>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{others.map((o) => <a href={`/geo-lab/${o.slug}/`} class="specimen p-5 hover:border-white/30"><span class="relative font-semibold">{o.title}</span><span class="relative block text-xs text-slate">{o.topic}</span></a>)}</div>
+    </nav>
+  </div>
+  <CtaBand title="Enjoyed that? Our classes feel like this." />
+</Base>

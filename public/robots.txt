@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geologyconcepts.com/sitemap-index.xml

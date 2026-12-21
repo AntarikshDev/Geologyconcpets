@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { atlas, topics, topicSlug } from '@/lib/atlas';
+---
+<Base title="Concept Atlas: Geology Diagrams for JAM, GATE, NET and UPSC" description={`${atlas.length} original geology concept diagrams by Geology Concepts: structural geology, petrology, palaeontology, Indian geology, hydrogeology, remote sensing and more.`} breadcrumbs={[{ name: 'Concept Atlas', url: '/atlas/' }]}>
+  <PageHero eyebrow="Field atlas" title="Concept Atlas." accent={`${atlas.length} diagrams.`} lead="Our Pic of the Day library, organised by subject. One diagram can save a page of notes." />
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <nav aria-label="Atlas subjects" class="sticky top-16 z-20 -mx-5 overflow-x-auto bg-basalt-950/85 px-5 py-3 backdrop-blur">
+      <ul class="flex gap-2 whitespace-nowrap text-sm">{topics.map((t) => <li><a href={`#${topicSlug(t)}`} class="rounded-full border border-white/15 px-3 py-1 hover:border-sky">{t}</a></li>)}</ul>
+    </nav>
+    {topics.map((t) => (
+      <section id={topicSlug(t)} class="scroll-mt-32 pt-12">
+        <h2 class="display text-3xl">{t}</h2>
+        <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {atlas.filter((a) => a.topic === t).map((a) => (
+            <li id={a.slug} class="scroll-mt-32">
+              <a href={a.image.src} class="group block overflow-hidden rounded-xl border border-white/10 bg-white" data-zoom={a.title}>
+                <Image src={a.image} alt={`${a.title}: geology concept diagram`} width={360} class="aspect-square w-full object-contain p-1 transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+              </a>
+              <p class="mt-1.5 text-xs">{a.title}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <dialog id="zoom" class="m-auto max-h-[92vh] max-w-[92vw] rounded-2xl bg-white p-2 backdrop:bg-black/80"><img alt="" class="max-h-[85vh] w-auto" /><form method="dialog" class="mt-2 text-center"><button class="rounded-full bg-basalt-950 px-4 py-1.5 text-sm text-quartz">Close</button></form></dialog>
+  <CtaBand title="Learn these with the people who drew them." />
+  <script>
+    const dlg = document.getElementById('zoom') as HTMLDialogElement; const img = dlg.querySelector('img')!;
+    document.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); img.src = a.href; img.alt = a.dataset.zoom!; dlg.showModal(); }));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</Base>

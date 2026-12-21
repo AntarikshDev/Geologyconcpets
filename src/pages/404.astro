@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+<Base title="Page not found" description="This page fell into a sinkhole." noindex>
+  <section class="relative grid min-h-[100svh] place-items-center overflow-hidden px-5 text-center">
+    <svg class="absolute bottom-0 left-1/2 h-[60vh] w-[140vw] -translate-x-1/2" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 C200 110 330 130 400 160 C430 260 570 260 600 160 C670 130 800 110 1000 120 V400 H0Z" fill="#1a140e"/>
+      <path d="M0 200 H1000 M0 260 H1000 M0 320 H1000" stroke="#2b2116" stroke-width="10"/>
+      <ellipse cx="500" cy="170" rx="95" ry="30" fill="#07090d"/>
+    </svg>
+    <div class="relative -mt-40">
+      <p class="eyebrow">Error 404 · karst topography</p>
+      <h1 class="display mt-4 text-6xl md:text-8xl">You fell into a <span class="grad-text">sinkhole.</span></h1>
+      <p class="mx-auto mt-4 max-w-md text-slate">Limestone dissolves, the ground collapses, and pages go missing. Let's get you back to the surface.</p>
+      <div class="mt-8 flex justify-center gap-3"><a class="btn btn-magma" href="/">Back to the surface</a><a class="btn btn-ghost" href="/geo-lab/">Play in the Geo Lab</a></div>
+    </div>
+  </section>
+</Base>
