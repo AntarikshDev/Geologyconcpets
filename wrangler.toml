@@ -3,6 +3,14 @@ name = "geologyconcepts"
 main = "worker/index.ts"
 compatibility_date = "2026-12-01"
 
+# The site answers on the main domain and on www. Before the first deploy, delete the old
+# A/AAAA/CNAME records for geologyconcepts.com and www in Cloudflare DNS (they point at the old,
+# hacked WordPress host). Do NOT touch MX or TXT records: they carry the mailbox.
+routes = [
+  { pattern = "geologyconcepts.com", custom_domain = true },
+  { pattern = "www.geologyconcepts.com", custom_domain = true },
+]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
