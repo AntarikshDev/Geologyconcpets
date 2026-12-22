@@ -71,7 +71,7 @@ export default function RockCycle() {
             <div className="mt-3 flex flex-wrap gap-2">
               {MOVES[at].map((m) => <button key={m.process} disabled={!!anim} onClick={() => go(m)} className="btn btn-ghost !px-4 !py-2 text-sm disabled:opacity-50">{m.process} → {LABEL[m.to]}</button>)}
             </div>
-            <p className="mt-3 font-mono text-[11px] text-slate">Journey: {trail.map((n) => LABEL[n]).join(' → ')}</p>
+            <p className="mt-3 font-mono text-xs text-slate">Journey: {trail.map((n) => LABEL[n]).join(' → ')}</p>
           </div>
         </div>
       }>

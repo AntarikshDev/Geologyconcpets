@@ -22,13 +22,15 @@
 }
 
 :root { color-scheme: dark; }
-html { background: var(--color-basalt-950); color: var(--color-quartz); scroll-padding-top: 5rem; }
+html { background: var(--color-basalt-950); color: var(--color-quartz); scroll-padding-top: 5rem; font-size: clamp(16px, 0.3vw + 12.5px, 20px); }
+/* Wide, fluid content column: small gutters on big screens, never cramped on phones */
+.wrap { width: min(100% - 2 * clamp(1.25rem, 3.2vw, 4.5rem), 2080px); margin-inline: auto; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
 ::selection { background: var(--color-magma); color: #fff; }
 :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
 
 .display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.95; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-slate); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); }
 .grad-text { background: linear-gradient(90deg, var(--color-sky), var(--color-olivine)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .magma-text { background: linear-gradient(90deg, #ffb347, var(--color-magma), var(--color-magma-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -68,3 +70,13 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-
 @keyframes settle { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes pulse-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Result chips: student photo floats up on hover, bobbing gently like a specimen in water */
+.float-card { opacity: 0; visibility: hidden; transform: translate(-50%, 10px) scale(.94); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility .25s; }
+.result-chip.flip .float-card { bottom: auto; top: calc(100% + 12px); }
+.result-chip:hover .float-card, .result-chip:focus-within .float-card { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+.result-chip:hover .float-card-inner, .result-chip:focus-within .float-card-inner { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-7px) rotate(.6deg); } }
+@media (prefers-reduced-motion: reduce) { .result-chip .float-card-inner { animation: none !important; } }
+@keyframes drift-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes drift-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }

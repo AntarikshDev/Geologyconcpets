@@ -7,19 +7,54 @@ import { site } from '@/data/site';
 const schema = { '@type': 'ItemList', name: 'Geo Lab: interactive geology simulations', itemListElement: labs.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/geo-lab/${l.slug}/`, name: l.title })) };
 ---
 <Base title="Geo Lab: Free Interactive Geology Simulations and Games" description="Free interactive geology simulations: plate tectonics, folds and faults, seismic waves, the rock cycle and a mineral identification game. Built for JAM, GATE, NET and UPSC aspirants." schema={schema} breadcrumbs={[{ name: 'Geo Lab', url: '/geo-lab/' }]}>
-  <PageHero eyebrow="The field laboratory" title="Play with the Earth." accent="Learn for the exam." lead="Every simulation is tied to a syllabus topic and ends with the exam tip you need. Free, no login." tone="#3a1208" />
-  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+  <PageHero eyebrow="The field laboratory" title="Play with the Earth." accent="Learn for the exam." lead="Every simulation is tied to a syllabus topic and ends with the exam tip you need. Free, no login." tone="#3a1208">
+    <!-- Live seismograph: the faster you move the pointer, the bigger the quake -->
+    <div class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#f4efe4]" data-seismo>
+      <div class="flex items-center justify-between border-b border-black/10 px-5 py-2.5 font-mono text-sm text-[#5b4a2e]">
+        <span>GEOCON STATION &middot; PUNE &middot; live drum</span>
+        <span>Magnitude <strong data-mag class="text-lg text-[#c0391b]">0.0</strong></span>
+      </div>
+      <canvas class="block h-36 w-full md:h-44" aria-label="Seismograph trace that reacts to your pointer movement" role="img"></canvas>
+      <p class="px-5 pb-3 text-sm text-[#6b5a3e]">Shake your mouse (or drag on your phone) to set off an earthquake. A seismograph records ground motion exactly like this.</p>
+    </div>
+  </PageHero>
+  <div class="wrap ">
     <PlateTectonics client:visible />
     <div class="mt-10 grid gap-4 md:grid-cols-2">
       {labs.map((l) => (
         <a href={`/geo-lab/${l.slug}/`} class="specimen group p-6 hover:border-white/30">
           <p class="relative eyebrow">{l.kind} · {l.exams}</p>
-          <h2 class="relative display mt-2 text-3xl">{l.title}</h2>
-          <p class="relative mt-2 text-sm text-slate">{l.description}</p>
-          <span class="relative mt-4 inline-block text-sm font-semibold text-magma">Open <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+          <h2 class="relative display mt-2 text-4xl">{l.title}</h2>
+          <p class="relative mt-2 text-lg text-slate">{l.description}</p>
+          <span class="relative mt-4 inline-block font-semibold text-magma">Open <span class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
         </a>
       ))}
     </div>
-    <p class="mt-8 text-sm text-slate">Coming next: River and Delta Builder, Groundwater Tank, Bowen's Reaction Series, Polarising Microscope and a 3D map of India's cratons.</p>
+    <p class="mt-8 text-slate">Coming next: River and Delta Builder, Groundwater Tank, Bowen's Reaction Series, Polarising Microscope and a 3D map of India's cratons.</p>
   </div>
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-seismo]')!;
+    const c = box.querySelector('canvas')!; const ctx = c.getContext('2d')!; const mag = box.querySelector('[data-mag]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let energy = 0, lx = 0, ly = 0, t = 0, peak = 0; const trace: number[] = Array(2000).fill(0);
+    const size = () => { c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio; };
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', (e) => { const d = Math.hypot(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY; energy = Math.min(1.6, energy + d / 900); });
+    const draw = () => {
+      t++; energy *= 0.965;
+      const noise = (Math.random() - .5) * 0.04;
+      const amp = energy * (Math.sin(t * 0.9) * 0.6 + Math.sin(t * 2.3) * 0.4) + noise;
+      trace.push(amp); const max = Math.ceil(c.width / (2 * devicePixelRatio)); while (trace.length > max) trace.shift();
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = 'rgba(91,74,46,.15)'; ctx.lineWidth = 1;
+      for (let y = 0; y < c.height; y += 18 * devicePixelRatio) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke(); }
+      ctx.strokeStyle = '#1d1710'; ctx.lineWidth = 1.6 * devicePixelRatio; ctx.beginPath();
+      trace.forEach((v, i) => { const x = i * 2 * devicePixelRatio, y = c.height / 2 - v * c.height * 0.42; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+      const m = Math.max(0, Math.log10(1 + energy * 9) * 9); peak = Math.max(m, peak * 0.995);
+      mag.textContent = peak.toFixed(1);
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    draw();
+  </script>
 </Base>

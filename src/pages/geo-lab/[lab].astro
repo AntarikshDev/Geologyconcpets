@@ -17,7 +17,7 @@ const schema = { '@type': 'LearningResource', name: l.title, description: l.desc
 ---
 <Base title={`${l.title}: Interactive ${l.topic}`} description={l.description} schema={schema} breadcrumbs={[{ name: 'Geo Lab', url: '/geo-lab/' }, { name: l.title, url: `/geo-lab/${l.slug}/` }]}>
   <PageHero eyebrow={`Geo Lab · ${l.kind} · ${l.exams}`} title={l.title} lead={l.description} tone="#3a1208" />
-  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+  <div class="wrap ">
     {l.slug === 'plate-tectonics' && <PlateTectonics client:load />}
     {l.slug === 'fold-and-fault' && <FoldFault client:load />}
     {l.slug === 'earthquake-waves' && <SeismicWaves client:load />}

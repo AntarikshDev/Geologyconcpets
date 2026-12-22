@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { Result } from '@/data/results';
+import { studentPhoto } from '@/lib/students';
+interface Props { r: Result; size?: 'chip' | 'card' }
+const { r, size = 'chip' } = Astro.props;
+const photo = studentPhoto(r.name);
+const initials = r.name.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+const detail = `${r.exam}${r.post ? `, ${r.post}` : ''} · ${r.year}`;
+---
+<span class={`result-chip group relative ${size === 'card' ? 'block' : 'inline-block'}`} data-chip>
+  {size === 'chip' ? (
+    <span tabindex="0" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/25 py-1.5 pl-1.5 pr-4 transition hover:border-sandstone/60 focus:border-sandstone/60">
+      <svg viewBox="0 0 24 24" class="h-7 w-7 shrink-0 transition-transform duration-500 group-hover:rotate-180" aria-hidden="true"><path d="M12 12m0 0a1.5 1.5 0 1 1 1.5 1.5a3 3 0 1 1-3-3a4.5 4.5 0 1 1 4.5 4.5a6 6 0 1 1-6-6a7.5 7.5 0 1 1 7.5 7.5" fill="none" stroke="#e8d2a6" stroke-width="1.3"/></svg>
+      <span class="font-medium">{r.name}</span>
+      <span class="font-mono text-sm text-sandstone">AIR {r.rank}</span>
+      <span class="hidden text-sm text-slate sm:inline">{r.exam}{r.post ? `, ${r.post}` : ''}</span>
+    </span>
+  ) : (
+    <span tabindex="0" class="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-gradient-to-r from-[#2a2117] to-[#16120d] px-4 py-3 transition hover:border-sandstone/60 focus:border-sandstone/60">
+      <span><span class="block font-medium">{r.name}</span><span class="block text-sm text-slate">{r.exam}{r.post ? ` · ${r.post}` : ''}</span></span>
+      <span class="display text-2xl text-sandstone">AIR {r.rank}</span>
+    </span>
+  )}
+  <!-- Floating specimen card: appears on hover or keyboard focus -->
+  <span class="float-card pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 z-[60] w-56 -translate-x-1/2" role="presentation">
+    <span class="float-card-inner block overflow-hidden rounded-2xl border border-sandstone/40 bg-[#1d1710] shadow-[0_24px_60px_-12px_rgba(0,0,0,.8)]">
+      {photo ? (
+        <Image src={photo} alt={`${r.name}, ${detail}`} width={224} class="aspect-[4/5] w-full object-cover object-top" loading="lazy" />
+      ) : (
+        <span class="grid aspect-[4/5] w-full place-items-center bg-[radial-gradient(circle_at_50%_35%,#4d3a24,#1d1710)]"><span class="display text-6xl text-sandstone/70">{initials}</span></span>
+      )}
+      <span class="block px-4 py-3">
+        <span class="block font-semibold text-quartz">{r.name}</span>
+        <span class="mt-0.5 block font-mono text-sm text-sandstone">AIR {r.rank}</span>
+        <span class="block text-xs text-slate">{detail}</span>
+      </span>
+    </span>
+  </span>
+</span>
+<script>
+  // Open the photo card below the chip when there is no room above it (under the sticky header)
+  const flip = (e: Event) => { const el = e.currentTarget as HTMLElement; el.classList.toggle('flip', el.getBoundingClientRect().top < 380); };
+  document.querySelectorAll<HTMLElement>('[data-chip]').forEach((c) => { c.addEventListener('pointerenter', flip); c.addEventListener('focusin', flip); });
+</script>

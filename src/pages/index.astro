@@ -12,9 +12,10 @@ import { exams } from '@/data/exams';
 import { faculty } from '@/data/faculty';
 import { results, testimonials } from '@/data/results';
 import { atlas } from '@/lib/atlas';
+import ResultChip from '@/components/ui/ResultChip.astro';
 import { organizationSchema, websiteSchema, personSchemas } from '@/lib/schema';
 
-const founder = faculty[0];
+
 const recordYears = [2026, 2025, 2024, 2023, 2022, 2021];
 const byYear = recordYears.map((y) => ({ y, list: results.filter((r) => r.year === y).sort((a, b) => a.rank - b.rank) }));
 const atlasPicks = ['dharwar-craton', 'anderson-s-theory-of-faulting', 'foraminifera', 'types-of-volcanoes', 'karst-topography', 'bragg-s-law']
@@ -37,10 +38,10 @@ const method = [
   schema={[organizationSchema(), websiteSchema(), ...personSchemas()]}
 >
   <!-- DEPTH GAUGE: tells the visitor where in the Earth they are -->
-  <aside class="pointer-events-none fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 xl:block" aria-hidden="true">
+  <aside data-gauge-box class="pointer-events-none fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 rounded-2xl bg-basalt-950/70 px-3 py-3 backdrop-blur transition-opacity duration-300 xl:block" aria-hidden="true">
     <div class="flex items-center gap-3">
-      <div class="relative h-56 w-1 overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
-      <div class="font-mono text-[11px] leading-5 text-slate"><p data-gauge-depth class="text-quartz">0 km</p><p data-gauge-name>Surface</p></div>
+      <div class="relative h-64 w-1 overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
+      <div class="font-mono text-sm leading-6 text-slate"><p data-gauge-depth class="text-base text-quartz">0 km</p><p data-gauge-name>Surface</p></div>
     </div>
   </aside>
 
@@ -51,23 +52,23 @@ const method = [
     <div class="absolute inset-y-0 right-[-35%] w-[130%] opacity-60 md:right-[-12%] md:w-[66%] md:opacity-100" data-hero-globe>
       <EarthHero client:only="react" />
     </div>
-    <div class="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-5 pb-16 pt-28 lg:px-8">
+    <div class="wrap relative flex min-h-[100svh] flex-col justify-center pb-16 pt-28">
       <p class="eyebrow" data-rise>IIT-JAM &middot; GATE &middot; CSIR-NET &middot; UPSC CGSE &middot; BARC OCES</p>
       <h1 class="display mt-5 max-w-3xl text-[clamp(3rem,8.5vw,7.5rem)]" data-rise>
         Understand <span class="grad-text">the Earth.</span><br />Crack <span class="magma-text">the exam.</span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate" data-rise>
+      <p class="mt-6 max-w-2xl text-xl leading-relaxed text-slate" data-rise>
         Concept-first geology coaching by IISER Kolkata alumni. Live classes, recorded courses and test series behind <strong class="text-quartz">AIR 2 in UPSC CGSE two years running</strong>.
       </p>
       <div class="mt-8 flex flex-wrap gap-3" data-rise>
-        <a href="/free-demo/" class="btn btn-magma">Book a free 5-day demo</a>
-        <a href="/courses/" class="btn btn-ghost">Explore courses</a>
+        <a href={site.whatsappDemo} target="_blank" rel="noopener" class="btn btn-magma">Book a free 5-day demo</a>
+        <a href={site.lmsStore} target="_blank" rel="noopener" class="btn btn-ghost">Explore courses</a>
       </div>
-      <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 md:grid-cols-4" data-rise>
-        <div><dt class="eyebrow">UPSC CGSE</dt><dd class="display mt-1 text-4xl">AIR 2</dd><dd class="text-xs text-slate">2024 and 2025</dd></div>
-        <div><dt class="eyebrow">CGSE 2025</dt><dd class="display mt-1 text-4xl"><span data-count="14">14</span></dd><dd class="text-xs text-slate">selections</dd></div>
-        <div><dt class="eyebrow">IIT-JAM 2026</dt><dd class="display mt-1 text-4xl">5 &middot; 6 &middot; 7</dd><dd class="text-xs text-slate">AIRs</dd></div>
-        <div><dt class="eyebrow">Founder</dt><dd class="display mt-1 text-4xl">NET AIR 1</dd><dd class="text-xs text-slate">GATE AIR 25</dd></div>
+      <dl class="mt-14 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4" data-rise>
+        <div><dt class="eyebrow">UPSC CGSE</dt><dd class="display mt-1 text-4xl">AIR 2</dd><dd class="text-sm text-slate">2024 and 2025</dd></div>
+        <div><dt class="eyebrow">CGSE 2025</dt><dd class="display mt-1 text-4xl"><span data-count="14">14</span></dd><dd class="text-sm text-slate">selections</dd></div>
+        <div><dt class="eyebrow">IIT-JAM 2026</dt><dd class="display mt-1 text-4xl">5 &middot; 6 &middot; 7</dd><dd class="text-sm text-slate">AIRs</dd></div>
+        <div><dt class="eyebrow">Founder</dt><dd class="display mt-1 text-4xl">NET AIR 1</dd><dd class="text-sm text-slate">GATE AIR 25</dd></div>
       </dl>
       <a href="#horizons" class="mt-16 inline-flex items-center gap-3 text-sm text-slate hover:text-quartz" data-rise>
         <span class="relative grid h-10 w-6 place-items-start justify-center rounded-full border border-white/25 pt-2"><span class="h-2 w-1 animate-bounce rounded bg-quartz"></span></span>
@@ -80,7 +81,7 @@ const method = [
 
   <!-- 1. SOIL HORIZONS: why us -->
   <Layer id="horizons" depth="2" name="Soil horizons" class="bg-[#1a140e] py-24" label="Why Geology Concepts">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap ">
       <p class="eyebrow">Layer 1 &middot; Soil horizons &middot; 0 to 2 m</p>
       <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Good soil grows <span class="text-sandstone">toppers.</span></h2>
       <p class="mt-4 max-w-2xl text-slate">{site.promise} Three horizons, the same way a healthy soil profile builds up from the surface down.</p>
@@ -114,22 +115,34 @@ const method = [
         <pattern id="pat-basalt" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#4b525c"/><path d="M0 11l6-11h14l6 11-6 11H6z" fill="none" stroke="#353a42" stroke-width="1.5"/></pattern>
       </defs>
     </svg>
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap ">
       <p class="eyebrow">Layer 2 &middot; Sedimentary strata &middot; down to 1.2 km</p>
       <div class="flex flex-wrap items-end justify-between gap-6">
         <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Pick your <span class="grad-text">bed.</span></h2>
-        <p class="max-w-md text-slate">Five exams, five beds of rock. Pull one out like a drill core to see what it holds.</p>
+        <p class="max-w-lg text-lg text-slate">Five exams, five beds of rock. Pull one out like a drill core to see what it holds.</p>
       </div>
-      <ul class="mt-12 overflow-hidden rounded-3xl border border-white/10">
+    </div>
+    <!-- Course names drift left to right behind the beds, like a slow-moving current -->
+    <div class="pointer-events-none relative mt-10 select-none overflow-hidden" aria-hidden="true">
+      <div class="flex w-max [animation:drift-ltr_48s_linear_infinite]">
+        {[0, 1].map(() => (
+          <div class="flex shrink-0 items-center gap-10 pr-10">
+            {exams.map((e) => <span class="display whitespace-nowrap text-[clamp(3.5rem,8vw,8.5rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(232,210,166,.28)]">{e.name}<span class="mx-8 inline-block h-4 w-4 -translate-y-1/2 rounded-full align-middle" style={`background:${e.color}`}></span></span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="mt-10 overflow-hidden rounded-3xl border border-white/10">
         {exams.map((e) => (
           <li class="border-b border-black/40 last:border-0">
             <a href={`/${e.slug}/`} class="group relative block overflow-hidden" data-reveal>
               <svg class="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:translate-x-6" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" fill={`url(#${rockPatterns[e.rock]})`}/></svg>
               <div class="absolute inset-0 bg-gradient-to-r from-basalt-950/95 via-basalt-950/80 to-basalt-950/30 transition-all duration-500 group-hover:via-basalt-950/70"></div>
-              <div class="relative grid gap-3 px-6 py-7 md:grid-cols-[260px_1fr_auto] md:items-center md:px-10">
-                <div><p class="font-mono text-[11px] uppercase tracking-widest" style={`color:${e.color}`}>{e.rock}</p><h3 class="display mt-1 text-3xl md:text-4xl">{e.short}</h3></div>
-                <p class="max-w-xl text-sm leading-relaxed text-slate transition-colors group-hover:text-quartz">{e.who} {e.whyUs[0]}.</p>
-                <span class="inline-flex items-center gap-2 text-sm font-semibold text-quartz">Explore <span class="transition-transform group-hover:translate-x-1">&rarr;</span></span>
+              <div class="relative grid gap-4 px-6 py-9 md:grid-cols-[minmax(320px,0.9fr)_1.4fr_auto] md:items-center md:px-12">
+                <div><p class="font-mono text-sm uppercase tracking-widest" style={`color:${e.color}`}>{e.rock}</p><h3 class="display mt-1 text-5xl md:text-6xl xl:text-7xl">{e.short}</h3><p class="mt-1 text-sm text-slate">{e.name}</p></div>
+                <p class="max-w-3xl text-lg leading-relaxed text-slate transition-colors group-hover:text-quartz">{e.who} {e.whyUs[0]}.</p>
+                <span class="inline-flex items-center gap-2 text-lg font-semibold text-quartz">Explore <span class="transition-transform group-hover:translate-x-1">&rarr;</span></span>
               </div>
             </a>
           </li>
@@ -142,33 +155,26 @@ const method = [
 
   <!-- 3. THE FOSSIL RECORD: results -->
   <Layer id="fossils" depth="3500" name="Fossil record" class="bg-[#191510] py-24" label="Results">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap ">
       <p class="eyebrow">Layer 3 &middot; The fossil record &middot; every year preserved</p>
       <div class="flex flex-wrap items-end justify-between gap-6">
         <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Results, <span class="text-sandstone">set in stone.</span></h2>
         <a href="/results/" class="btn btn-ghost">See all results</a>
       </div>
-      <div class="mt-12 space-y-px overflow-hidden rounded-3xl border border-white/10 bg-black/40">
+      <div class="mt-12 space-y-px rounded-3xl border border-white/10 bg-black/40 [&>*:first-child]:rounded-t-3xl [&>*:last-child]:rounded-b-3xl">
         {byYear.map(({ y, list }, i) => (
           <div class="relative grid gap-4 px-6 py-6 md:grid-cols-[120px_1fr] md:px-10" style={`background:linear-gradient(90deg, hsl(${32 - i * 3} ${28 - i * 2}% ${17 - i * 1.4}%), hsl(${30 - i * 3} ${22 - i * 2}% ${13 - i}%))`} data-reveal>
-            <p class="display text-4xl text-sandstone/80">{y}</p>
+            <p class="display text-5xl text-sandstone/80">{y}</p>
             <ul class="flex flex-wrap gap-2">
               {list.slice(0, 10).map((r) => (
-                <li class="group relative">
-                  <span tabindex="0" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/25 py-1 pl-1.5 pr-3 text-sm transition hover:border-sandstone/60 focus:border-sandstone/60">
-                    <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0 transition-transform duration-500 group-hover:rotate-180" aria-hidden="true"><path d="M12 12m0 0a1.5 1.5 0 1 1 1.5 1.5a3 3 0 1 1-3-3a4.5 4.5 0 1 1 4.5 4.5a6 6 0 1 1-6-6a7.5 7.5 0 1 1 7.5 7.5" fill="none" stroke="#e8d2a6" stroke-width="1.3"/></svg>
-                    <span class="font-medium">{r.name}</span>
-                    <span class="font-mono text-xs text-sandstone">AIR {r.rank}</span>
-                    <span class="hidden text-xs text-slate sm:inline">{r.exam}{r.post ? `, ${r.post}` : ''}</span>
-                  </span>
-                </li>
+                <li><ResultChip r={r} /></li>
               ))}
-              {list.length > 10 && <li class="self-center text-xs text-slate">+{list.length - 10} more</li>}
+              {list.length > 10 && <li class="self-center"><a href="/results/" class="text-sm text-sandstone hover:underline">+{list.length - 10} more &rarr;</a></li>}
             </ul>
           </div>
         ))}
       </div>
-      <p class="mt-4 text-xs text-slate">Each ammonite is a real Geology Concepts student. Year shown is the result year.</p>
+      <p class="mt-4 text-sm text-slate">Each ammonite is a real Geology Concepts student. Hover a name to see who it is.</p>
     </div>
   </Layer>
 
@@ -176,7 +182,7 @@ const method = [
 
   <!-- 4. METAMORPHIC ZONE: how we teach, as a P-T path -->
   <Layer id="method" depth="20000" name="Metamorphic zone" class="overflow-hidden bg-[#141020] py-24" label="How we teach">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap ">
       <p class="eyebrow">Layer 4 &middot; Metamorphic zone &middot; 20 km, 500 &deg;C</p>
       <h2 class="display mt-3 max-w-4xl text-5xl md:text-6xl">Pressure, applied right, <span class="text-[#b49cff]">turns students into toppers.</span></h2>
       <p class="mt-4 max-w-2xl text-slate">Like a rock on a prograde pressure-temperature path, each stage of our program adds heat and pressure in the right order. Scroll to follow the path.</p>
@@ -206,32 +212,44 @@ const method = [
   <Unconformity from="#141020" to="#1a0805" />
 
   <!-- 5. MAGMA CHAMBER: the mentor -->
-  <Layer id="mentor" depth="60000" name="Magma chamber" class="relative overflow-hidden bg-[#1a0805] py-28" label="Founder">
+  <Layer id="mentor" depth="60000" name="Magma chamber" class="relative overflow-hidden bg-[#1a0805] py-28" label="Faculty">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_110%,#ff6a1a55,transparent_60%)]"></div>
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       {Array.from({ length: 18 }, (_, i) => (
         <span class="absolute bottom-[-20px] rounded-full bg-[#ff8a3d]" style={`left:${(i * 53) % 100}%;width:${6 + (i % 5) * 4}px;height:${6 + (i % 5) * 4}px;opacity:${0.15 + (i % 4) * 0.08};animation:rise ${9 + (i % 6) * 2}s linear ${-(i * 1.3)}s infinite`}></span>
       ))}
     </div>
-    <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[420px_1fr] lg:items-center lg:px-8">
-      <div class="relative mx-auto w-full max-w-sm" data-reveal>
-        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-magma/60 to-transparent blur-2xl"></div>
-        <Image src={founder.photo} alt={`${founder.name}, founder of Geology Concepts`} widths={[360, 540, 720]} sizes="(min-width: 1024px) 420px, 90vw" class="relative aspect-[4/5] w-full rounded-[2rem] border border-white/15 object-cover object-top" loading="lazy" />
+      <div class="wrap relative">
+      <p class="eyebrow">Layer 5 &middot; Magma chamber &middot; where it all rises from</p>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="display mt-3 max-w-4xl text-5xl md:text-6xl">The people who <span class="magma-text">bring the heat.</span></h2>
+        <a href="/faculty/" class="btn btn-ghost">Meet the faculty</a>
       </div>
-      <div>
-        <p class="eyebrow">Layer 5 &middot; Magma chamber &middot; where it all rises from</p>
-        <h2 class="display mt-3 text-5xl md:text-6xl">{founder.name}</h2>
-        <p class="mt-2 text-lg text-[#ffb68a]">{founder.role} &middot; IISER Kolkata</p>
-        <ul class="mt-6 flex flex-wrap gap-2">{founder.credentials.map((c) => <li class="rounded-full border border-[#ff8a3d55] bg-[#ff6a1a14] px-4 py-1.5 font-mono text-sm">{c}</li>)}</ul>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#e9d6cc]">{founder.bio}</p>
-        <div class="mt-10 grid gap-4 sm:grid-cols-2">
-          {faculty.slice(1).map((f) => (
-            <a href={`/faculty/#${f.slug}`} class="specimen flex items-center gap-4 p-4 hover:border-[#ff8a3d55]">
-              <Image src={f.photo} alt={f.name} width={72} height={72} class="h-16 w-16 rounded-full object-cover object-top" loading="lazy" />
-              <div><p class="font-semibold">{f.name}</p><p class="text-xs text-slate">{f.credentials.join(' · ')}</p></div>
-            </a>
-          ))}
-        </div>
+      <p class="mt-4 max-w-2xl text-lg text-[#e9d6cc]">IISER Kolkata alumni and our own topper, teaching the concepts that took them to the top of the rank list.</p>
+    </div>
+    <!-- Faculty drift right to left like magma along a conduit. Every card is the same size. Hover to pause. -->
+    <div class="relative mt-12 overflow-hidden" aria-label="Faculty">
+      <div class="faculty-track flex w-max [animation:drift-rtl_45s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+        {[0, 1].map((copy) => (
+          <ul class="flex shrink-0 gap-6 pr-6" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {[...faculty, ...faculty].map((f) => (
+              <li class="w-[min(84vw,26rem)] shrink-0">
+                <a href={`/faculty/#${f.slug}`} tabindex={copy === 1 ? -1 : undefined} class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#ff8a3d33] bg-[#21100a]/90 transition hover:-translate-y-1 hover:border-[#ff8a3d88]">
+                  <div class="relative aspect-[4/3.6] overflow-hidden">
+                    <Image src={f.photo} alt={`${f.name}, ${f.role} at Geology Concepts`} widths={[420, 640]} sizes="26rem" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#21100a] via-transparent to-transparent"></div>
+                  </div>
+                  <div class="flex flex-1 flex-col p-6">
+                    <h3 class="display text-3xl">{f.name}</h3>
+                    <p class="mt-1 text-[#ffb68a]">{f.role}</p>
+                    <ul class="mt-4 flex flex-wrap gap-2">{f.credentials.map((c) => <li class="rounded-full border border-[#ff8a3d55] bg-[#ff6a1a14] px-3 py-1 font-mono text-sm">{c}</li>)}</ul>
+                    <p class="mt-4 line-clamp-4 leading-relaxed text-[#e9d6cc]">{f.bio}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
       </div>
     </div>
     <style>@keyframes rise { from { transform: translateY(0) scale(1); } to { transform: translateY(-110vh) scale(.4); } }</style>
@@ -241,7 +259,7 @@ const method = [
 
   <!-- 6. MANTLE CONVECTION: Geo Lab -->
   <Layer id="geolab" depth="660000" name="Mantle convection" class="bg-basalt-900 py-24" label="Geo Lab">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap ">
       <p class="eyebrow">Layer 6 &middot; Mantle convection &middot; 660 km</p>
       <div class="flex flex-wrap items-end justify-between gap-6">
         <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">Don't just read it. <span class="magma-text">Move it.</span></h2>
@@ -262,18 +280,18 @@ const method = [
   <!-- 7. OUTER CORE: daily quiz, atlas and voices -->
   <Layer id="outer-core" depth="2900000" name="Outer core" class="relative overflow-hidden bg-[#1b0d06] py-24" label="Daily quiz and concept atlas">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#ff6a1a22,transparent_60%)]"></div>
-    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="wrap relative">
       <p class="eyebrow">Layer 7 &middot; Outer core &middot; 2,900 km, liquid iron</p>
       <h2 class="display mt-3 max-w-3xl text-5xl md:text-6xl">A fresh core sample, <span class="magma-text">every day.</span></h2>
       <div class="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <DailyQuiz client:visible compact />
         <div>
-          <div class="flex items-end justify-between"><h3 class="display text-3xl">Concept Atlas</h3><a href="/atlas/" class="text-sm text-sky hover:underline">{atlas.length} diagrams &rarr;</a></div>
+          <div class="flex items-end justify-between"><h3 class="display text-3xl">Concept Atlas</h3><a href="/atlas/" class="text-lg font-semibold text-sky hover:underline">See all {atlas.length} diagrams &rarr;</a></div>
           <div class="mt-4 grid grid-cols-3 gap-2">
             {atlasPicks.map((a) => (
-              <a href={`/atlas/#${a.slug}`} class="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white">
+              <a href={`/atlas/${a.slug}/`} class="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white">
                 <Image src={a.image} alt={a.title} width={240} height={240} class="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-110" loading="lazy" />
-                <span class="absolute inset-x-0 bottom-0 bg-basalt-950/85 px-2 py-1 text-[11px] leading-tight">{a.title}</span>
+                <span class="absolute inset-x-0 bottom-0 bg-basalt-950/85 px-2 py-1 text-xs leading-tight">{a.title}</span>
               </a>
             ))}
           </div>
@@ -295,12 +313,12 @@ const method = [
   <!-- 8. INNER CORE: final call -->
   <Layer id="core" depth="6371000" name="Inner core" class="relative overflow-hidden py-28" label="Book a free demo">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,#ffd27a_0%,#ff6a1a_18%,#7a1a08_40%,#07090d_72%)] opacity-90"></div>
-    <div class="relative mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2 lg:items-center lg:px-8">
+    <div class="wrap relative grid gap-10 lg:grid-cols-2 lg:items-center">
       <div>
         <p class="eyebrow !text-[#ffe2b8]">Layer 8 &middot; Inner core &middot; 6,371 km, 5,400 &deg;C</p>
         <h2 class="display mt-3 text-5xl text-white md:text-7xl">You've reached the core.</h2>
         <p class="mt-5 max-w-md text-lg text-[#ffe9d2]">Now start your own journey. Attend five days of live classes free, meet the faculty, and decide after.</p>
-        <p class="mt-6 text-sm text-[#ffe2b8]">Prefer to talk? <a class="underline" href={site.whatsapp} rel="noopener">WhatsApp us</a> or write to <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p class="mt-6 text-sm text-[#ffe2b8]">Prefer to talk? <a class="underline" href={site.whatsappDemo} target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
       <DemoForm client:visible />
     </div>
@@ -330,6 +348,8 @@ const method = [
     onToggle: (s) => { if (s.isActive) { gDepth.textContent = fmt(+el.dataset.depth!); gName.textContent = el.dataset.name!; gauge.style.transform = `scaleY(${(i + 1) / layers.length})`; } },
   }));
   gauge.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+  const gBox = document.querySelector<HTMLElement>('[data-gauge-box]')!;
+  ScrollTrigger.create({ trigger: 'footer', start: 'top 80%', onToggle: (s) => { gBox.style.opacity = s.isActive ? '0' : '1'; } });
 
   // Rock layers settle in like sediment
   if (!reduce) gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => gsap.from(el, { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));

@@ -7,15 +7,15 @@ const cards = [
   { t: 'Email', v: site.email, h: `mailto:${site.email}` },
   { t: 'Phone and WhatsApp', v: site.phone, h: site.whatsapp },
   { t: 'Centre', v: `${site.city}, ${site.region} ${site.postalCode}`, h: 'https://share.google/VPlBGCUHJ1jqQMBaW' },
-  { t: 'Student login', v: 'learn.geologyconcepts.com', h: site.lms },
+  { t: 'Student login', v: 'learn.geologyconcepts.com', h: site.lmsLogin },
 ];
 ---
 <Base title="Contact Geology Concepts" description={`Contact Geology Concepts in ${site.city}: email ${site.email}, phone and WhatsApp ${site.phone}. Ask about courses, the free demo or your preparation.`} schema={organizationSchema()} breadcrumbs={[{ name: 'Contact', url: '/contact/' }]}>
   <PageHero eyebrow="Base camp" title="Talk to a" accent="geologist." lead="Questions about a course, the free demo, or how to plan your preparation? We usually reply within a day." />
-  <div class="mx-auto grid max-w-7xl gap-4 px-5 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+  <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {cards.map((c) => <a href={c.h} rel="noopener" class="specimen p-6 hover:border-white/30"><p class="relative eyebrow">{c.t}</p><p class="relative mt-3 break-words font-semibold">{c.v}</p></a>)}
   </div>
-  <div class="mx-auto mt-10 flex max-w-7xl flex-wrap gap-3 px-5 lg:px-8">
+  <div class="wrap mt-10 flex flex-wrap gap-3">
     {Object.entries(site.social).map(([k, v]) => <a href={v} rel="noopener me" class="btn btn-ghost !py-2 text-sm capitalize">{k}</a>)}
   </div>
 </Base>

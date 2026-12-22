@@ -6,7 +6,7 @@
   ],
   "exclude": [
     "dist",
-    "functions"
+    "worker"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

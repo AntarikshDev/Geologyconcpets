@@ -9,12 +9,35 @@ const schema = { '@type': 'Quiz', name: 'Daily Core Sample: geology quiz', descr
 ---
 <Base title="Daily Geology Quiz for JAM, GATE, NET and UPSC CGSE" description="Five free exam-pattern geology questions every day, with negative marking, solutions and streak badges from Talc to Diamond. New quiz at midnight IST." schema={schema} breadcrumbs={[{ name: 'Daily quiz', url: '/daily-quiz/' }]}>
   <PageHero eyebrow="Daily Core Sample" title="Drill a fresh core" accent="every day." lead="Five questions, six minutes, exam marking. Keep your streak alive to climb the Mohs scale from Talc to Diamond." tone="#3a1208" />
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_300px] lg:px-8">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_24rem]">
     <DailyQuiz client:load />
-    <aside>
-      <h2 class="display text-2xl">Streak badges</h2>
-      <ol class="mt-4 space-y-1.5 text-sm">{mohsBadges.map((b, i) => <li class="flex justify-between rounded-lg border border-white/10 px-3 py-2"><span><span class="font-mono text-slate">{i + 1}</span> {b.name}</span><span class="text-slate">{b.day} day{b.day > 1 ? 's' : ''}</span></li>)}</ol>
-      <p class="mt-4 text-xs text-slate">Want full mocks? Our test series on the <a class="text-sky underline" href={site.lmsStore} rel="noopener">LMS</a> follows the exact exam pattern.</p>
+    <aside aria-labelledby="mohs-h">
+      <h2 id="mohs-h" class="display text-3xl">Climb the Mohs scale</h2>
+      <p class="mt-1 text-slate">Your streak: <strong data-streak class="text-quartz">0</strong> days. Each mineral unlocks as your streak grows.</p>
+      <ol class="mt-5 flex flex-col-reverse gap-1.5">
+        {mohsBadges.map((b, i) => (
+          <li data-badge={b.day} class="mohs group flex items-center gap-3 rounded-xl border border-white/10 px-3 py-2.5 transition" style={`--w:${18 + i * 8.2}%`}>
+            <span class="font-mono text-sm text-slate">{i + 1}</span>
+            <span class="relative h-3 flex-1 overflow-hidden rounded-full bg-white/5"><span class="mohs-bar absolute inset-y-0 left-0 w-0 rounded-full bg-gradient-to-r from-sky via-olivine to-sandstone transition-[width] duration-700"></span></span>
+            <span class="w-24 font-medium">{b.name}</span>
+            <span class="w-14 text-right text-sm text-slate">{b.day}d</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-5 text-sm text-slate">Want full mocks? Our test series on the <a class="text-sky underline" href={site.lmsStore} target="_blank" rel="noopener">LMS</a> follows the exact exam pattern.</p>
     </aside>
   </div>
+  <style>
+    .mohs.on { border-color: rgb(232 210 166 / .45); background: rgb(232 210 166 / .06); }
+    .mohs.on .mohs-bar { width: var(--w); }
+    .mohs.on span:nth-child(3)::after { content: ' \2713'; color: var(--color-olivine); }
+  </style>
+  <script>
+    const paint = () => {
+      let streak = 0; try { streak = JSON.parse(localStorage.getItem('gc-quiz') || '{}').streak || 0; } catch {}
+      document.querySelector('[data-streak]')!.textContent = String(streak);
+      document.querySelectorAll<HTMLElement>('[data-badge]').forEach((li) => li.classList.toggle('on', streak >= +li.dataset.badge!));
+    };
+    paint(); addEventListener('focus', paint); setInterval(paint, 2500);
+  </script>
 </Base>

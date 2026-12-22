@@ -4,6 +4,7 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import { results, years, testimonials } from '@/data/results';
+import ResultChip from '@/components/ui/ResultChip.astro';
 import r2021 from '@/assets/results/2021.png';
 import r2022 from '@/assets/results/2022.png';
 import r2023 from '@/assets/results/2023.png';
@@ -17,28 +18,34 @@ const posters = [[rjam, 'IIT-JAM 2026 result'], [r2025, 'UPSC CGSE 2025 result']
 const exams = ['All', 'UPSC CGSE', 'IIT-JAM', 'GATE', 'CSIR-NET'];
 ---
 <Base title="Results: UPSC CGSE, IIT-JAM, GATE and NET Toppers" description="Geology Concepts results year by year: AIR 2 in UPSC CGSE 2024 and 2025, 14 CGSE selections in 2025, IIT-JAM 2026 AIR 5, 6 and 7, and NET and GATE toppers since 2020." breadcrumbs={[{ name: 'Results', url: '/results/' }]}>
-  <PageHero eyebrow="The fossil record" title="Results," accent="set in stone." lead="Every name here is a real Geology Concepts student. Filter the record by exam, or dig through it year by year." tone="#3a2a12" />
-  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+  <PageHero eyebrow="The fossil record" title="Results," accent="set in stone." lead="Every name here is a real Geology Concepts student. Hover a name to meet them, filter by exam, or grab the brush and excavate the result posters." tone="#3a2a12" />
+  <div class="wrap ">
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by exam">
-      {exams.map((x, i) => <button data-filter={x} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-white/15 px-4 py-1.5 text-sm aria-pressed:border-sandstone aria-pressed:bg-sandstone/10">{x}</button>)}
+      {exams.map((x, i) => <button data-filter={x} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-white/15 px-5 py-2 aria-pressed:border-sandstone aria-pressed:bg-sandstone/10">{x}</button>)}
     </div>
     {years.map((y) => (
       <section class="mt-10" data-year>
-        <h2 class="display text-4xl text-sandstone/90">{y}</h2>
+        <h2 class="display text-5xl text-sandstone/90">{y}</h2>
         <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {results.filter((r) => r.year === y).sort((a, b) => a.rank - b.rank).map((r) => (
-            <li data-exam={r.exam} class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-gradient-to-r from-[#2a2117] to-[#16120d] px-4 py-3">
-              <div><p class="font-medium">{r.name}</p><p class="text-xs text-slate">{r.exam}{r.post ? ` · ${r.post}` : ''}</p></div>
-              <p class="display text-2xl text-sandstone">AIR {r.rank}</p>
-            </li>
+            <li data-exam={r.exam}><ResultChip r={r} size="card" /></li>
           ))}
         </ul>
       </section>
     ))}
 
-    <h2 class="display mt-20 text-4xl">Result posters</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {posters.map(([src, alt]) => <Image src={src} alt={alt} widths={[400, 700]} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="w-full rounded-2xl border border-white/10" loading="lazy" />)}
+    <h2 class="display mt-24 text-4xl md:text-5xl">Excavate the result posters</h2>
+    <p class="mt-2 text-lg text-slate">Each poster is buried under a layer of sediment. Drag across it like a field brush to dig it out.</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      {posters.map(([src, alt]) => (
+        <figure class="dig relative overflow-hidden rounded-2xl border border-white/10" data-dig>
+          <Image src={src} alt={alt} widths={[400, 700]} sizes="(min-width:1280px) 33vw, (min-width:640px) 50vw, 100vw" class="w-full" loading="lazy" />
+          <canvas class="absolute inset-0 h-full w-full cursor-crosshair touch-none" aria-hidden="true"></canvas>
+          <figcaption class="dig-label pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-basalt-950/80 px-4 py-2.5 text-sm">
+            <span>{alt}</span><button type="button" class="pointer-events-auto text-sandstone underline" data-dig-all>Reveal</button>
+          </figcaption>
+        </figure>
+      ))}
     </div>
 
     <h2 class="display mt-20 text-4xl">From the field notebook</h2>
@@ -54,6 +61,32 @@ const exams = ['All', 'UPSC CGSE', 'IIT-JAM', 'GATE', 'CSIR-NET'];
   </div>
   <CtaBand title="Your name could be in next year's layer." />
   <script>
+    // Excavation: a sandy sediment layer painted on a canvas, brushed away with the pointer
+    document.querySelectorAll<HTMLElement>('[data-dig]').forEach((fig) => {
+      const c = fig.querySelector('canvas')!; const ctx = c.getContext('2d')!;
+      let cleared = false, strokes = 0, last: [number, number] | null = null;
+      const paint = () => {
+        const r = fig.getBoundingClientRect(); c.width = r.width; c.height = r.height;
+        const g = ctx.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#b98d55'); g.addColorStop(.5, '#8f6a3c'); g.addColorStop(1, '#5e4527');
+        ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+        for (let i = 0; i < c.width * c.height / 60; i++) { ctx.fillStyle = `rgba(${Math.random() < .5 ? '255,235,200' : '40,25,10'},${Math.random() * .35})`; ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1.6, 1.6); }
+        ctx.strokeStyle = 'rgba(40,25,10,.25)'; for (let y = 18; y < c.height; y += 22 + Math.random() * 18) { ctx.beginPath(); ctx.moveTo(0, y); for (let x = 0; x <= c.width; x += 40) ctx.lineTo(x, y + Math.sin(x / 60 + y) * 4); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(255,245,225,.92)'; ctx.font = '600 16px Inter Variable, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Brush here to excavate', c.width / 2, c.height / 2);
+      };
+      const reveal = () => { cleared = true; c.style.transition = 'opacity .6s'; c.style.opacity = '0'; setTimeout(() => (c.style.display = 'none'), 600); fig.querySelector<HTMLElement>('.dig-label button')!.hidden = true; };
+      const brush = (x: number, y: number) => {
+        ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = 'round'; ctx.lineWidth = 46;
+        ctx.beginPath(); ctx.moveTo(...(last ?? [x, y])); ctx.lineTo(x, y); ctx.stroke(); last = [x, y];
+        if (++strokes % 25 === 0) { const d = ctx.getImageData(0, 0, c.width, c.height).data; let a = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) a++; if (a / (d.length / 64) > .55) reveal(); }
+      };
+      const pos = (e: PointerEvent) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as [number, number]; };
+      c.addEventListener('pointermove', (e) => { if (!cleared && (e.pointerType === 'mouse' || e.buttons)) brush(...pos(e)); });
+      c.addEventListener('pointerleave', () => (last = null)); c.addEventListener('pointerup', () => (last = null));
+      fig.querySelector('[data-dig-all]')!.addEventListener('click', reveal);
+      const img = fig.querySelector('img')!; if (img.complete) paint(); else img.addEventListener('load', paint);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) reveal();
+    });
+
     const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
     btns.forEach((b) => b.addEventListener('click', () => {
       const f = b.dataset.filter!;

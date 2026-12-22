@@ -3,12 +3,6 @@ interface Props { size?: number; withWord?: boolean; class?: string }
 const { size = 36, withWord = true, class: cls = '' } = Astro.props;
 ---
 <span class={`inline-flex items-center gap-2.5 ${cls}`}>
-  <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
-    <defs><linearGradient id="lg-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A0F4"/><stop offset="1" stop-color="#00C048"/></linearGradient></defs>
-    <g stroke="url(#lg-mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10.5 63A42 42 0 1 1 88 60"/><path d="M12 71A42 42 0 0 0 79 77"/>
-      <path d="M9 60 L29 30 L38 40 L47 25 L70 56 L47 56 L47 41 L41 50 L37 72 L46 72 L46 64 L76 64"/>
-    </g>
-  </svg>
+  <img src="/logo-mark.png" width={size} height={size} alt="" aria-hidden="true" decoding="async" />
   {withWord && <span class="display text-[1.35rem] leading-none tracking-wide"><span class="text-sky">Geology</span> <span class="text-olivine">Concepts</span></span>}
 </span>

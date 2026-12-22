@@ -1,3 +1,4 @@
+import { site } from '@/data/site';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { questions, mohsBadges } from '@/data/quiz';
 
@@ -92,7 +93,7 @@ export default function DailyQuiz({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="flex items-start gap-2">
             <button className="btn btn-ghost !py-2 text-sm" onClick={share}>{copied ? 'Copied' : 'Share score'}</button>
-            <a className="btn btn-magma !py-2 text-sm" href="/free-demo/">Join the free demo</a>
+            <a className="btn btn-magma !py-2 text-sm" href={site.whatsappDemo} target="_blank" rel="noopener">Join the free demo</a>
           </div>
         </div>
         {!compact && (

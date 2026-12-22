@@ -19,31 +19,37 @@ const timeline = [
 ---
 <Base title="About Geology Concepts | Concept-first Geology Coaching" description="Geology Concepts was founded by IISER Kolkata alumni to make geology simple, visual and exam-ready. Our story, our faculty and our Pune centre." schema={organizationSchema()} breadcrumbs={[{ name: 'About', url: '/about/' }]}>
   <PageHero eyebrow="A cross-section of the institute" title="We teach the Earth" accent="the way it works." lead={`${site.promise} Geology Concepts is a team of geologists who love the subject and teach it so it stays with you for life.`} />
-  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+  <div class="wrap ">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
       <div class="prose-rock">
         <p>Geology Concepts (GeoCon) began as a simple idea: geology is a visual, physical science, and it should be taught that way. Instead of long theory, we start from the diagram, the rock and the process, then build up to the toughest exam question.</p>
         <p>Today students from every corner of India learn with us online, and in person at our Pune classroom. Our programs cover IIT-JAM, GATE, CSIR-NET, UPSC CGSE and BARC OCES, with live classes, recorded lectures on our LMS, and test series built in the real exam pattern.</p>
         <p>We measure ourselves by one thing: whether the concept stays with you. The ranks follow.</p>
       </div>
-      <figure><Image src={reach} alt="Map of India with pins showing where Geology Concepts students are from" widths={[600, 1000]} sizes="(min-width:1024px) 50vw, 100vw" class="w-full rounded-2xl border border-white/10" loading="lazy" /><figcaption class="mt-2 text-xs text-slate">Where our students come from.</figcaption></figure>
+      <figure><Image src={reach} alt="Map of India with pins showing where Geology Concepts students are from" widths={[600, 1000]} sizes="(min-width:1024px) 50vw, 100vw" class="w-full rounded-2xl border border-white/10" loading="lazy" /><figcaption class="mt-2 text-sm text-slate">Where our students come from.</figcaption></figure>
     </div>
 
-    <h2 class="display mt-20 text-4xl">Our timeline, oldest at the bottom</h2>
-    <ol class="mt-8 flex flex-col-reverse overflow-hidden rounded-2xl border border-white/10">
-      {timeline.map((t, i) => (
-        <li class="grid gap-2 border-t border-black/40 px-6 py-5 md:grid-cols-[100px_260px_1fr]" style={`background:hsl(${210 - i * 6} 18% ${10 + i * 1.5}%)`}>
-          <span class="display text-3xl text-sky">{t.y}</span><span class="font-semibold">{t.t}</span><span class="text-sm text-slate">{t.d}</span>
-        </li>
-      ))}
-    </ol>
+    <h2 class="display mt-24 text-4xl md:text-5xl">Our story, deposited layer by layer</h2>
+    <p class="mt-2 text-lg text-slate">Like real strata, the oldest layer sits at the bottom. Scroll and watch each year settle into place.</p>
+    <div class="mt-10 grid gap-8 lg:grid-cols-[6rem_1fr]">
+      <div class="hidden flex-col justify-between py-2 font-mono text-sm text-slate lg:flex" aria-hidden="true"><span>Younger &uarr;</span><span>Older &darr;</span></div>
+      <ol class="flex flex-col-reverse gap-1">
+        {timeline.map((t, i) => (
+          <li class="deposit grid gap-2 overflow-hidden rounded-xl px-6 py-6 md:grid-cols-[8rem_18rem_1fr] md:items-center md:px-8" style={`--i:${i};background:linear-gradient(90deg, hsl(${34 - i * 4} ${30 - i * 2}% ${20 + i * 2}%), hsl(${28 - i * 4} ${24 - i * 2}% ${14 + i * 2}%)), repeating-linear-gradient(0deg, transparent 0 6px, rgba(0,0,0,.12) 6px 7px);background-blend-mode:multiply`}>
+            <span class="display text-5xl text-sandstone">{t.y}</span>
+            <span class="text-xl font-semibold">{t.t}</span>
+            <span class="text-[#e3d6c2]">{t.d}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
 
     <h2 class="display mt-20 text-4xl">The people</h2>
     <div class="mt-6 grid gap-4 md:grid-cols-3">
       {faculty.map((f) => (
         <a href={`/faculty/#${f.slug}`} class="specimen group overflow-hidden hover:border-white/30">
           <Image src={f.photo} alt={f.name} widths={[360, 540]} sizes="(min-width:768px) 33vw, 100vw" class="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-          <div class="relative p-5"><h3 class="font-semibold">{f.name}</h3><p class="text-sm text-slate">{f.role} · {f.credentials.join(' · ')}</p></div>
+          <div class="relative p-6"><h3 class="text-xl font-semibold">{f.name}</h3><p class="mt-1 text-slate">{f.role} · {f.credentials.join(' · ')}</p></div>
         </a>
       ))}
     </div>
@@ -51,8 +57,17 @@ const timeline = [
     <h2 class="display mt-20 text-4xl">Base camp, Pune</h2>
     <div class="mt-6 grid gap-6 md:grid-cols-2 md:items-center">
       <Image src={classroom} alt="The Geology Concepts classroom in Pune" widths={[600, 1000]} sizes="(min-width:768px) 50vw, 100vw" class="w-full rounded-2xl border border-white/10" loading="lazy" />
-      <div class="text-slate"><p>Our offline classroom in {site.city} runs alongside the online batches, with the same faculty and the same test series.</p><a href="/contact/" class="btn btn-ghost mt-5">Visit or contact us</a></div>
+      <div class="text-lg text-slate"><p>Our offline classroom in {site.city} runs alongside the online batches, with the same faculty and the same test series.</p><a href="/contact/" class="btn btn-ghost mt-5">Visit or contact us</a></div>
     </div>
   </div>
   <CtaBand />
+  <style>
+    .deposit { opacity: 0; transform: translateY(-60px) scaleY(.6); transform-origin: bottom; transition: opacity .7s ease, transform .9s cubic-bezier(.2,.9,.25,1.15); }
+    .deposit.settled { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .deposit { opacity: 1; transform: none; } }
+  </style>
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('settled'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.deposit').forEach((el) => io.observe(el));
+  </script>
 </Base>

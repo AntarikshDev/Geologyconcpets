@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { site } from '@/data/site';
+import { site, officialExamSites } from '@/data/site';
 import { exams } from '@/data/exams';
 const year = new Date().getFullYear();
 ---
@@ -10,36 +10,44 @@ const year = new Date().getFullYear();
     <path d="M0 20 C200 34 380 6 600 22 S1000 40 1200 18 V96 H0Z" fill="#141a24"/>
     <path d="M0 48 C240 60 420 34 640 50 S1020 66 1200 46 V96 H0Z" fill="#10151d"/>
   </svg>
-  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 pb-10 pt-24 md:grid-cols-4 lg:px-8">
+  <div class="wrap relative grid gap-10 pb-12 pt-28 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.1fr]">
     <div class="md:col-span-1">
       <Logo />
-      <p class="mt-4 text-sm leading-relaxed text-slate">{site.tagline} Concept-first coaching for India's geology exams since {site.foundingYear}.</p>
+      <p class="mt-4 leading-relaxed text-slate">{site.tagline} Concept-first coaching for India's geology exams since {site.foundingYear}.</p>
       <p class="eyebrow mt-6">Bedrock · Archaean</p>
     </div>
     <div>
-      <h2 class="eyebrow mb-4">Exams</h2>
-      <ul class="space-y-2 text-sm">{exams.map((e) => <li><a class="hover:text-sky" href={`/${e.slug}/`}>{e.name}</a></li>)}</ul>
+      <h2 class="eyebrow mb-4">Our courses</h2>
+      <ul class="space-y-2.5">{exams.map((e) => <li><a class="hover:text-sky" href={`/${e.slug}/`}>{e.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="eyebrow mb-4">Official exam sites</h2>
+      <ul class="space-y-2.5">{officialExamSites.map((o) => <li><a class="hover:text-sky" href={o.href} target="_blank" rel="noopener external">{o.label} <span aria-hidden="true" class="text-slate">&#8599;</span></a></li>)}</ul>
     </div>
     <div>
       <h2 class="eyebrow mb-4">Explore</h2>
-      <ul class="space-y-2 text-sm">
+      <ul class="space-y-2.5">
+        <li><a class="hover:text-sky" href="/courses/">Courses</a></li>
         <li><a class="hover:text-sky" href="/results/">Results</a></li>
         <li><a class="hover:text-sky" href="/geo-lab/">Geo Lab</a></li>
         <li><a class="hover:text-sky" href="/daily-quiz/">Daily Core Sample quiz</a></li>
         <li><a class="hover:text-sky" href="/atlas/">Concept Atlas</a></li>
         <li><a class="hover:text-sky" href="/handbooks/">Geo-Guide Handbooks</a></li>
         <li><a class="hover:text-sky" href="/faculty/">Faculty</a></li>
-        <li><a class="hover:text-sky" href={site.lmsStore} rel="noopener">All courses on the LMS</a></li>
+        <li><a class="hover:text-sky" href="/about/">About</a></li>
+        <li><a class="hover:text-sky" href="/contact/">Contact</a></li>
+        <li><a class="hover:text-sky" href={site.lmsStore} target="_blank" rel="noopener">All courses on the LMS</a></li>
       </ul>
     </div>
     <div>
       <h2 class="eyebrow mb-4">Base camp</h2>
-      <address class="not-italic text-sm leading-7 text-slate">
+      <address class="not-italic leading-8 text-slate">
         {site.city}, {site.region} {site.postalCode}<br />
         <a class="hover:text-sky" href={`mailto:${site.email}`}>{site.email}</a><br />
-        <a class="hover:text-sky" href={site.phoneHref}>{site.phone}</a>
+        <a class="hover:text-sky" href={site.phoneHref}>{site.phone}</a><br />
+        <a class="hover:text-sky" href={site.whatsappDemo} target="_blank" rel="noopener">WhatsApp us</a>
       </address>
-      <div class="mt-4 flex gap-3 text-sm">
+      <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
         <a class="hover:text-sky" href={site.social.youtube} rel="noopener me">YouTube</a>
         <a class="hover:text-sky" href={site.social.instagram} rel="noopener me">Instagram</a>
         <a class="hover:text-sky" href={site.social.facebook} rel="noopener me">Facebook</a>
@@ -47,5 +55,5 @@ const year = new Date().getFullYear();
       </div>
     </div>
   </div>
-  <div class="relative border-t border-white/5 py-6 text-center text-xs text-slate">© {year} Geology Concepts. All rights reserved.</div>
+  <div class="relative border-t border-white/5 py-6 text-center text-sm text-slate">© {year} Geology Concepts. All rights reserved.</div>
 </footer>

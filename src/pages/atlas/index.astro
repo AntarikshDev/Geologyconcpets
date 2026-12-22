@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { atlas, topics, topicSlug } from '@/lib/atlas';
+import { site } from '@/data/site';
+const schema = {
+  '@type': 'CollectionPage', name: 'Concept Atlas', url: `${site.url}/atlas/`,
+  mainEntity: { '@type': 'ItemList', numberOfItems: atlas.length, itemListElement: atlas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/atlas/${a.slug}/`, name: a.title })) },
+};
+---
+<Base title="Concept Atlas: Geology Diagrams for JAM, GATE, NET and UPSC" description={`${atlas.length} free geology concept diagrams by Geology Concepts: structural geology, petrology, palaeontology, Indian geology, hydrogeology, remote sensing and more.`} schema={[schema]} breadcrumbs={[{ name: 'Concept Atlas', url: '/atlas/' }]}>
+  <PageHero eyebrow="Field atlas" title="Concept Atlas." accent={`${atlas.length} diagrams.`} lead="Our Pic of the Day library, organised by subject. Search it like a field notebook, or let the rock hammer pick one for you.">
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <label class="relative flex min-w-[18rem] flex-1 items-center sm:max-w-xl">
+        <span class="sr-only">Search diagrams</span>
+        <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-4 h-5 w-5 text-slate" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input data-q type="search" placeholder="Search: craton, fold, foraminifera, Bragg..." class="w-full rounded-full border border-white/15 bg-basalt-900/80 py-3.5 pl-12 pr-5 text-lg outline-none focus:border-sky" />
+      </label>
+      <button data-random class="btn btn-ghost" type="button"><span aria-hidden="true">&#9874;</span> Crack open a random specimen</button>
+      <p class="w-full text-sm text-slate" aria-live="polite"><span data-count>{atlas.length}</span> diagrams showing</p>
+    </div>
+  </PageHero>
+  <div class="wrap">
+    <nav aria-label="Atlas subjects" class="sticky top-16 z-20 overflow-x-auto bg-basalt-950/85 py-3 backdrop-blur">
+      <ul class="flex gap-2 whitespace-nowrap">
+        <li><button type="button" data-topic="" aria-pressed="true" class="rounded-full border border-white/15 px-4 py-1.5 aria-pressed:border-sky aria-pressed:bg-sky/10">All</button></li>
+        {topics.map((t) => <li><button type="button" data-topic={t} aria-pressed="false" class="rounded-full border border-white/15 px-4 py-1.5 aria-pressed:border-sky aria-pressed:bg-sky/10">{t}</button></li>)}
+      </ul>
+    </nav>
+    {topics.map((t) => (
+      <section id={topicSlug(t)} class="scroll-mt-32 pt-12" data-section={t}>
+        <h2 class="display text-4xl">{t}</h2>
+        <ul class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-6">
+          {atlas.filter((a) => a.topic === t).map((a) => (
+            <li id={a.slug} class="scroll-mt-32" data-item data-title={a.title.toLowerCase()} data-topic-of={t}>
+              <a href={`/atlas/${a.slug}/`} class="atlas-tile group block">
+                <span class="relative block overflow-hidden rounded-2xl border border-white/10 bg-white transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-14px_rgba(0,160,244,.55)]">
+                  <Image src={a.image} alt={`${a.title}: geology concept diagram`} width={360} class="aspect-square w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                </span>
+                <span class="mt-2 block font-medium group-hover:text-sky">{a.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p data-empty hidden class="py-20 text-center text-lg text-slate">No diagram matches that yet. Try a broader word, like "fold" or "basin".</p>
+  </div>
+  <CtaBand title="Learn these with the people who drew them." />
+  <script>
+    const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+    const q = document.querySelector<HTMLInputElement>('[data-q]')!;
+    const count = document.querySelector('[data-count]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const topicBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+    let topic = '';
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      let n = 0;
+      items.forEach((li) => { const ok = (!topic || li.dataset.topicOf === topic) && (!term || li.dataset.title!.includes(term)); li.hidden = !ok; if (ok) n++; });
+      sections.forEach((s) => { s.hidden = !s.querySelector('[data-item]:not([hidden])'); });
+      count.textContent = String(n); empty.hidden = n > 0;
+    };
+    q.addEventListener('input', apply);
+    topicBtns.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.topic!; topicBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(); }));
+    document.querySelector('[data-random]')!.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLElement; btn.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 380 });
+      const pool = items.filter((i) => !i.hidden); const pick = pool[Math.floor(Math.random() * pool.length)];
+      setTimeout(() => { location.href = pick.querySelector('a')!.href; }, 380);
+    });
+  </script>
+</Base>
