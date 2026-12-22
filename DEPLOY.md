@@ -10,7 +10,7 @@ The site is a Cloudflare Worker that serves the built static site and handles th
 ## 2. Point the domain at the new site
 1. **DNS → Records**: delete the old `A`/`AAAA`/`CNAME` records for `geologyconcepts.com` and `www` (they point at the old, hacked WordPress host).
    Keep every `MX` and `TXT` record: those run the mailbox.
-2. Deploy (or re-run the build). `wrangler.toml` attaches both hostnames as Custom Domains and Cloudflare issues the certificate.
+2. Worker → Settings → Domains & Routes → Add → Custom domain: add `geologyconcepts.com`, then `www.geologyconcepts.com`. Cloudflare issues the certificate.
 3. Optional: **Rules → Redirect Rules** → redirect `www.geologyconcepts.com/*` to `https://geologyconcepts.com/${1}` (301).
 
 ## 3. Demo form email

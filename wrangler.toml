@@ -1,15 +1,11 @@
 # Cloudflare Worker with static assets. Deploy with:  npm run build && npx wrangler deploy
-name = "geologyconcepts"
+name = "geologyconcpets"  # must match the Worker name in the Cloudflare dashboard
 main = "worker/index.ts"
 compatibility_date = "2026-12-01"
 
-# The site answers on the main domain and on www. Before the first deploy, delete the old
-# A/AAAA/CNAME records for geologyconcepts.com and www in Cloudflare DNS (they point at the old,
-# hacked WordPress host). Do NOT touch MX or TXT records: they carry the mailbox.
-routes = [
-  { pattern = "geologyconcepts.com", custom_domain = true },
-  { pattern = "www.geologyconcepts.com", custom_domain = true },
-]
+# Domains: add geologyconcepts.com and www.geologyconcepts.com in the dashboard
+# (Worker > Settings > Domains & Routes > Add > Custom domain). Before that, delete the old
+# A/AAAA/CNAME records for both names in DNS; keep MX and TXT (they carry the mailbox).
 
 [assets]
 directory = "./dist"
@@ -32,5 +28,5 @@ FROM_EMAIL = "website@geologyconcepts.com"
 #   npx wrangler d1 execute geologyconcepts --remote --file=schema.sql
 # [[d1_databases]]
 # binding = "DB"
-# database_name = "geologyconcepts"
+# database_name = "geologyconcpets"  # must match the Worker name in the Cloudflare dashboard
 # database_id = "PASTE-ID-HERE"
