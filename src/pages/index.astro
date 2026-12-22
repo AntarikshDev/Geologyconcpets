@@ -13,6 +13,7 @@ import { faculty } from '@/data/faculty';
 import { results, testimonials } from '@/data/results';
 import { atlas } from '@/lib/atlas';
 import ResultChip from '@/components/ui/ResultChip.astro';
+import TopperPopup from '@/components/ui/TopperPopup.astro';
 import { organizationSchema, websiteSchema, personSchemas } from '@/lib/schema';
 
 
@@ -37,6 +38,9 @@ const method = [
   description="Concept-first geology coaching by IISER Kolkata alumni for IIT-JAM, GATE, CSIR-NET Earth Science, UPSC CGSE and BARC OCES. AIR 2 in UPSC CGSE in 2024 and 2025. Book a free 5-day demo."
   schema={[organizationSchema(), websiteSchema(), ...personSchemas()]}
 >
+  <!-- Latest topper poster: opens on every homepage load. Change it in src/data/popup.ts -->
+  <TopperPopup />
+
   <!-- DEPTH GAUGE: tells the visitor where in the Earth they are -->
   <aside data-gauge-box class="pointer-events-none fixed left-3 top-1/2 z-30 hidden w-16 -translate-y-1/2 flex-col items-center gap-2 text-center transition-opacity duration-300 xl:flex" aria-hidden="true">
     <div class="relative h-36 w-[3px] overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
@@ -91,7 +95,7 @@ const method = [
       <div class="mt-12 overflow-hidden rounded-3xl border border-white/10">
         {[
           { h: 'O', c: '#2b2116', t: 'Concepts', d: 'Every topic is built from first principles with diagrams, models and real rocks, so it stays with you for life, not just till the exam.' },
-          { h: 'A', c: '#3a2b1b', t: 'Clarity', d: 'Faculty who topped these exams themselves (NET AIR 1, NET AIR 3, CGSE AIR 2) explain the why behind every PYQ.' },
+          { h: 'A', c: '#3a2b1b', t: 'Clarity', d: 'Faculty who topped these exams themselves (NET AIR 1, GATE AIR 25, NET AIR 3) explain the why behind every PYQ.' },
           { h: 'B', c: '#4d3a24', t: 'Confidence', d: 'Exam-pattern tests, honest analysis and mentors one message away. You walk into the exam hall having seen it all before.' },
         ].map((x) => (
           <div class="group relative grid gap-4 border-b border-black/30 px-6 py-8 transition-colors last:border-0 md:grid-cols-[120px_220px_1fr] md:items-center md:px-10" style={`background:${x.c}`} data-reveal>
@@ -228,13 +232,13 @@ const method = [
         <h2 class="display mt-3 max-w-4xl text-5xl md:text-6xl">The people who <span class="magma-text">bring the heat.</span></h2>
         <a href="/faculty/" class="btn btn-ghost">Meet the faculty</a>
       </div>
-      <p class="mt-4 max-w-2xl text-lg text-[#e9d6cc]">IISER Kolkata alumni and our own topper, teaching the concepts that took them to the top of the rank list.</p>
+      <p class="mt-4 max-w-2xl text-lg text-[#e9d6cc]">IISER Kolkata alumni teaching the concepts that took them to the top of the rank list.</p>
     </div>
     <!-- One card per teacher: photo on the left, details on the right. Swipe on smaller screens. -->
     <div class="wrap relative mt-10">
-      <ul class="faculty-row -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-3 min-[1700px]:grid min-[1700px]:grid-cols-3 min-[1700px]:overflow-visible" aria-label="Faculty">
+      <ul class="faculty-row -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-3 min-[1200px]:grid min-[1200px]:grid-cols-2 min-[1200px]:overflow-visible" aria-label="Faculty">
         {faculty.map((f) => (
-          <li class="w-[min(88vw,40rem)] shrink-0 snap-start min-[1700px]:w-auto">
+          <li class="w-[min(88vw,40rem)] shrink-0 snap-start min-[1200px]:w-auto">
             <a href={`/faculty/#${f.slug}`} class="group flex h-full overflow-hidden rounded-[1.75rem] border border-[#ff8a3d33] bg-[#21100a]/90 transition hover:-translate-y-1 hover:border-[#ff8a3d88]">
               <div class="relative w-[40%] shrink-0 overflow-hidden">
                 <Image src={f.photo} alt={`${f.name}, ${f.role} at Geology Concepts`} widths={[320, 520]} sizes="16rem" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" />

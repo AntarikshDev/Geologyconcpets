@@ -1,6 +1,5 @@
 import harsh from '@/assets/people/harsh.png';
 import sagar from '@/assets/people/sagar.png';
-import sukanya from '@/assets/people/sukanya.png';
 
 export const faculty = [
   {
@@ -23,17 +22,6 @@ export const faculty = [
     credentials: ['Qualified IIT-JEE', 'NET AIR 3'],
     stratum: 'Sedimentary record',
     bio: 'Sagar Sir brings years of teaching and research in sedimentology. Toppers credit his test series for matching the real exam pattern question for question.',
-    sameAs: [],
-  },
-  {
-    slug: 'sukanya-a',
-    name: 'Sukanya A.',
-    role: 'Faculty',
-    photo: sukanya,
-    education: 'Offline student of Geology Concepts, now teaching here',
-    credentials: ['UPSC CGSE AIR 2 (2024, Geologist)', 'UPSC CGSE AIR 2 (2025, Hydrogeologist)'],
-    stratum: 'Metamorphic: transformed under pressure',
-    bio: 'Sukanya studied in our offline classroom, secured AIR 2 in UPSC CGSE two years running, and came back to teach the next batch. Proof that concepts compound.',
     sameAs: [],
   },
 ];

@@ -6,7 +6,7 @@ import CtaBand from '@/components/sections/CtaBand.astro';
 import { faculty } from '@/data/faculty';
 import { personSchemas } from '@/lib/schema';
 ---
-<Base title="Faculty | IISER Kolkata Alumni and National Toppers" description="Meet the Geology Concepts faculty: Harsh V. Dwivedi (NET AIR 1, GATE AIR 25), Sagar Damania (NET AIR 3) and Sukanya A. (UPSC CGSE AIR 2), all toppers who now teach." schema={personSchemas()} breadcrumbs={[{ name: 'Faculty', url: '/faculty/' }]}>
+<Base title="Faculty | IISER Kolkata Alumni and National Toppers" description="Meet the Geology Concepts faculty: Harsh V. Dwivedi (NET AIR 1, GATE AIR 25) and Sagar Damania (NET AIR 3), IISER Kolkata alumni who topped the exams they now teach." schema={personSchemas()} breadcrumbs={[{ name: 'Faculty', url: '/faculty/' }]}>
   <PageHero eyebrow="Faculty" title="Taught by people who" accent="topped these exams." lead="Our faculty have sat the same papers you are preparing for, and finished at the top." tone="#3a1208" />
   <div class="wrap space-y-8">
     {faculty.map((f, i) => (

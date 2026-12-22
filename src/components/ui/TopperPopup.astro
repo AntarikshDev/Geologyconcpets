@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { popup } from '@/data/popup';
+---
+{popup.enabled && (
+  <dialog id="topper-popup" aria-label="Latest topper" class="topper-popup m-auto bg-transparent p-0 backdrop:bg-black/75 backdrop:backdrop-blur-sm" data-delay={popup.delayMs}>
+    <div class="relative" data-popup-panel>
+      {popup.href ? (
+        <a href={popup.href} target="_blank" rel="noopener" class="block" aria-label="Book the free 5-day demo on WhatsApp">
+          <Image src={popup.image} alt={popup.alt} widths={[480, 720, 1000]} sizes="min(90vw, 86svh, 40rem)" class="block h-auto w-[min(90vw,86svh,40rem)] rounded-2xl shadow-2xl" loading="lazy" />
+        </a>
+      ) : (
+        <Image src={popup.image} alt={popup.alt} widths={[480, 720, 1000]} sizes="min(90vw, 86svh, 40rem)" class="block h-auto w-[min(90vw,86svh,40rem)] rounded-2xl shadow-2xl" loading="lazy" />
+      )}
+      <button type="button" data-popup-close aria-label="Close" class="absolute -right-3 -top-3 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-basalt-950 text-2xl leading-none text-quartz shadow-lg transition hover:scale-105 hover:bg-magma focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky">&times;</button>
+    </div>
+  </dialog>
+)}
+<style>
+  .topper-popup[open] { animation: popin .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes popin { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .topper-popup[open] { animation: none; } }
+</style>
+<script>
+  const dlg = document.getElementById('topper-popup') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    const open = () => { if (!dlg.open) dlg.showModal(); };
+    setTimeout(open, Number(dlg.dataset.delay || 0));
+    dlg.querySelector('[data-popup-close]')!.addEventListener('click', () => dlg.close());
+    // A click outside the poster (on the dimmed backdrop) closes it. Esc closes it too (built into <dialog>).
+    dlg.addEventListener('click', (e) => {
+      const panel = dlg.querySelector('[data-popup-panel]')!.getBoundingClientRect();
+      const { clientX: x, clientY: y } = e;
+      if (x < panel.left || x > panel.right || y < panel.top || y > panel.bottom) dlg.close();
+    });
+  }
+</script>
