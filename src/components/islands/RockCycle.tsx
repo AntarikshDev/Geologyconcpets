@@ -34,7 +34,7 @@ const MOVES: Record<Node, { to: Node; process: string; note: string }[]> = {
 function Texture({ n }: { n: Node }) {
   const id = `tx-${n}`;
   return (
-    <svg viewBox="0 0 120 120" className="h-28 w-28 rounded-xl border border-white/15" aria-hidden="true">
+    <svg viewBox="0 0 120 120" className="h-20 w-20 shrink-0 rounded-xl border border-white/15" aria-hidden="true">
       <defs><clipPath id={id}><rect width="120" height="120" rx="12" /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {n === 'magma' && <><rect width="120" height="120" fill="#d6331b" />{Array.from({ length: 14 }, (_, i) => <circle key={i} cx={(i * 37) % 120} cy={(i * 53) % 120} r={6 + (i % 4) * 3} fill="#ffb347" opacity=".7"><animate attributeName="cy" values={`${(i * 53) % 120};${((i * 53) % 120) - 12};${(i * 53) % 120}`} dur={`${2 + (i % 3)}s`} repeatCount="indefinite" /></circle>)}</>}

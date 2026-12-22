@@ -124,7 +124,8 @@ export default function FoldFault() {
           <text x={14} y={TOP + 120}>{arrows[0]}</text>
           <text x={W - 44} y={TOP + 120}>{arrows[1]}</text>
         </g>
-        <g fontSize="11" fill="#eef1f4cc" fontFamily="JetBrains Mono, monospace">
+        <g fontSize="11" fill="#eef1f4" fontFamily="JetBrains Mono, monospace">
+          <rect x={W - 130} y={14} width={118} height={56} rx={8} fill="#0c1017e6" stroke="#ffffff22" />
           {NAMES.slice(0, 3).map((n, i) => <text key={i} x={W - 120} y={30 + i * 16}><tspan fill={COLORS[i]}>{'■'} </tspan>{n}</text>)}
         </g>
       </svg>

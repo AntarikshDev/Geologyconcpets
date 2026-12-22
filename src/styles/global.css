@@ -80,3 +80,6 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-
 @media (prefers-reduced-motion: reduce) { .result-chip .float-card-inner { animation: none !important; } }
 @keyframes drift-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes drift-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Geo Lab: a diagram never grows taller than the screen leaves room for. */
+.sim-stage > svg { max-height: calc(100svh - 14rem); margin-inline: auto; }

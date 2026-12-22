@@ -118,9 +118,11 @@ export default function SeismicWaves() {
     ctx.font = '500 12px Inter, sans-serif'; ctx.fillStyle = '#eef1f4';
     ctx.fillText('Earthquake focus', E[0] + 10, E[1] - 8);
     ctx.fillStyle = '#eef1f4cc'; ctx.font = '11px "JetBrains Mono", monospace';
-    ctx.fillText('Mantle (solid)', cx + R * 0.62, cy - R * 0.35);
-    ctx.fillText('Outer core (liquid)', cx - 60, cy - RC * R + 26);
-    ctx.fillText('Inner core', cx - 30, cy + 4);
+    // Labels sit on a dark pill so the wave rays never hide them.
+    const tag = (t: string, x: number, y: number) => { const m = ctx.measureText(t).width; ctx.fillStyle = '#0c1017d9'; ctx.fillRect(x - 5, y - 12, m + 10, 17); ctx.fillStyle = '#eef1f4'; ctx.fillText(t, x, y); };
+    tag('Mantle (solid)', cx + R * 0.62, cy - R * 0.35);
+    tag('Outer core (liquid)', cx - 60, cy - RC * R + 26);
+    tag('Inner core', cx - 30, cy + 4);
     if (time > 3) {
       ctx.fillStyle = '#ff8080'; ctx.fillText('P-wave shadow 103°–142°', 10, h - 30);
       ctx.fillStyle = '#9ab9ff'; ctx.fillText('S-wave shadow beyond 103°', 10, h - 12);

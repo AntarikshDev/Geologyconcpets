@@ -38,12 +38,15 @@ const method = [
   schema={[organizationSchema(), websiteSchema(), ...personSchemas()]}
 >
   <!-- DEPTH GAUGE: tells the visitor where in the Earth they are -->
-  <aside data-gauge-box class="pointer-events-none fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 rounded-2xl bg-basalt-950/70 px-3 py-3 backdrop-blur transition-opacity duration-300 xl:block" aria-hidden="true">
-    <div class="flex items-center gap-3">
-      <div class="relative h-64 w-1 overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
-      <div class="font-mono text-sm leading-6 text-slate"><p data-gauge-depth class="text-base text-quartz">0 km</p><p data-gauge-name>Surface</p></div>
-    </div>
+  <aside data-gauge-box class="pointer-events-none fixed left-3 top-1/2 z-30 hidden w-16 -translate-y-1/2 flex-col items-center gap-2 text-center transition-opacity duration-300 xl:flex" aria-hidden="true">
+    <div class="relative h-36 w-[3px] overflow-hidden rounded bg-white/10"><span data-gauge class="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-sky via-sandstone to-magma"></span></div>
+    <p data-gauge-depth class="font-mono text-xs text-quartz">0 km</p>
+    <p data-gauge-name class="font-mono text-[0.65rem] leading-tight text-slate">Surface</p>
   </aside>
+  <style is:global>
+    /* Keep a clear lane on the left for the depth gauge so it never sits on text or images. */
+    @media (min-width: 1280px) { body:has([data-gauge-box]) main .wrap { width: min(100% - 2 * max(5.5rem, clamp(1.25rem, 3.2vw, 4.5rem)), 2080px); } }
+  </style>
 
   <!-- 0. SURFACE AND ATMOSPHERE: the hero -->
   <Layer id="surface" depth="0" name="Surface" class="min-h-[100svh] overflow-hidden" label="Introduction">
@@ -52,9 +55,9 @@ const method = [
     <div class="absolute inset-y-0 right-[-35%] w-[130%] opacity-60 md:right-[-12%] md:w-[66%] md:opacity-100" data-hero-globe>
       <EarthHero client:only="react" />
     </div>
-    <div class="wrap relative flex min-h-[100svh] flex-col justify-center pb-16 pt-28">
+    <div class="wrap relative flex min-h-[100svh] flex-col justify-center pb-10 pt-24">
       <p class="eyebrow" data-rise>IIT-JAM &middot; GATE &middot; CSIR-NET &middot; UPSC CGSE &middot; BARC OCES</p>
-      <h1 class="display mt-5 max-w-3xl text-[clamp(3rem,8.5vw,7.5rem)]" data-rise>
+      <h1 class="display mt-5 max-w-3xl text-[clamp(2.5rem,min(8.5vw,12.5svh),7.5rem)]" data-rise>
         Understand <span class="grad-text">the Earth.</span><br />Crack <span class="magma-text">the exam.</span>
       </h1>
       <p class="mt-6 max-w-2xl text-xl leading-relaxed text-slate" data-rise>
@@ -227,30 +230,27 @@ const method = [
       </div>
       <p class="mt-4 max-w-2xl text-lg text-[#e9d6cc]">IISER Kolkata alumni and our own topper, teaching the concepts that took them to the top of the rank list.</p>
     </div>
-    <!-- Faculty drift right to left like magma along a conduit. Every card is the same size. Hover to pause. -->
-    <div class="relative mt-12 overflow-hidden" aria-label="Faculty">
-      <div class="faculty-track flex w-max [animation:drift-rtl_45s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-        {[0, 1].map((copy) => (
-          <ul class="flex shrink-0 gap-6 pr-6" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {[...faculty, ...faculty].map((f) => (
-              <li class="w-[min(84vw,26rem)] shrink-0">
-                <a href={`/faculty/#${f.slug}`} tabindex={copy === 1 ? -1 : undefined} class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#ff8a3d33] bg-[#21100a]/90 transition hover:-translate-y-1 hover:border-[#ff8a3d88]">
-                  <div class="relative aspect-[4/3.6] overflow-hidden">
-                    <Image src={f.photo} alt={`${f.name}, ${f.role} at Geology Concepts`} widths={[420, 640]} sizes="26rem" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#21100a] via-transparent to-transparent"></div>
-                  </div>
-                  <div class="flex flex-1 flex-col p-6">
-                    <h3 class="display text-3xl">{f.name}</h3>
-                    <p class="mt-1 text-[#ffb68a]">{f.role}</p>
-                    <ul class="mt-4 flex flex-wrap gap-2">{f.credentials.map((c) => <li class="rounded-full border border-[#ff8a3d55] bg-[#ff6a1a14] px-3 py-1 font-mono text-sm">{c}</li>)}</ul>
-                    <p class="mt-4 line-clamp-4 leading-relaxed text-[#e9d6cc]">{f.bio}</p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <!-- One card per teacher: photo on the left, details on the right. Swipe on smaller screens. -->
+    <div class="wrap relative mt-10">
+      <ul class="faculty-row -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-3 min-[1700px]:grid min-[1700px]:grid-cols-3 min-[1700px]:overflow-visible" aria-label="Faculty">
+        {faculty.map((f) => (
+          <li class="w-[min(88vw,40rem)] shrink-0 snap-start min-[1700px]:w-auto">
+            <a href={`/faculty/#${f.slug}`} class="group flex h-full overflow-hidden rounded-[1.75rem] border border-[#ff8a3d33] bg-[#21100a]/90 transition hover:-translate-y-1 hover:border-[#ff8a3d88]">
+              <div class="relative w-[40%] shrink-0 overflow-hidden">
+                <Image src={f.photo} alt={`${f.name}, ${f.role} at Geology Concepts`} widths={[320, 520]} sizes="16rem" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#21100a]"></div>
+              </div>
+              <div class="flex min-h-[19rem] flex-1 flex-col p-6">
+                <h3 class="display text-2xl md:text-3xl">{f.name}</h3>
+                <p class="mt-1 text-[#ffb68a]">{f.role}</p>
+                <ul class="mt-3 flex flex-wrap gap-2">{f.credentials.map((c) => <li class="rounded-full border border-[#ff8a3d55] bg-[#ff6a1a14] px-3 py-1 font-mono text-xs">{c}</li>)}</ul>
+                <p class="mt-3 line-clamp-4 text-[0.95rem] leading-relaxed text-[#e9d6cc]">{f.bio}</p>
+                <span class="mt-auto pt-3 text-sm text-[#ffb68a] group-hover:underline">Full profile &rarr;</span>
+              </div>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
     <style>@keyframes rise { from { transform: translateY(0) scale(1); } to { transform: translateY(-110vh) scale(.4); } }</style>
   </Layer>
