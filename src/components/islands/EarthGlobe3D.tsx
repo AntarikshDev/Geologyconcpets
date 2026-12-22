@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -100,9 +100,22 @@ function Globe({ dots }: { dots: number[] }) {
 }
 
 export default function EarthGlobe3D({ dots }: { dots: number[] }) {
+  // Stop drawing frames once the hero has scrolled away, so the rest of the page stays smooth.
+  const host = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const el = host.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting));
+    io.observe(el);
+    const vis = () => setOn(!document.hidden);
+    document.addEventListener('visibilitychange', vis);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+  }, []);
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 3.6], fov: 42 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}>
-      <Globe dots={dots} />
-    </Canvas>
+    <div ref={host} className="h-full w-full">
+      <Canvas frameloop={on ? 'always' : 'never'} dpr={[1, 1.5]} camera={{ position: [0, 0, 3.6], fov: 42 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}>
+        <Globe dots={dots} />
+      </Canvas>
+    </div>
   );
 }

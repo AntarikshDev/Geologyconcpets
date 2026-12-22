@@ -3,6 +3,9 @@ import '@/styles/global.css';
 import Seo from '@/components/ui/Seo.astro';
 import Header from '@/components/ui/Header.astro';
 import Footer from '@/components/ui/Footer.astro';
+// Preload the two main fonts so headings don't jump when they arrive.
+import antonUrl from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 type SeoProps = import('@/components/ui/Seo.astro').Props;
 interface Props extends SeoProps { bare?: boolean }
 const { bare = false, ...seo } = Astro.props;
@@ -11,6 +14,8 @@ const { bare = false, ...seo } = Astro.props;
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={antonUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07090d" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
