@@ -42,7 +42,7 @@ export default function DemoForm({ dense = false }: { dense?: boolean }) {
       </div>
       <button disabled={state === 'sending'} className="btn btn-magma relative mt-2 justify-center disabled:opacity-60">{state === 'sending' ? 'Sending...' : 'Book my free 5-day demo'}</button>
       {state === 'error' && <p className="relative text-sm text-magma" role="alert">We could not send that just now. <a className="underline" href={`${WA}?text=${waText}`} rel="noopener">Book on WhatsApp instead</a>.</p>}
-      <p className="relative text-sm text-slate">We'll only use these details to contact you about the demo.</p>
+      <p className="relative text-sm text-slate">We'll only use these details to contact you about the demo. See our <a className="underline hover:text-quartz" href="/privacy-policy/">Privacy Policy</a>.</p>
     </form>
   );
 }

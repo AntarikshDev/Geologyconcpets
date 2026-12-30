@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import { site, officialExamSites } from '@/data/site';
 import { exams } from '@/data/exams';
+import { legalPages } from '@/data/legal';
 const year = new Date().getFullYear();
 ---
 <footer class="relative mt-24 overflow-hidden border-t border-white/10 bg-basalt-950">
@@ -55,5 +56,12 @@ const year = new Date().getFullYear();
       </div>
     </div>
   </div>
-  <div class="relative border-t border-white/5 py-6 text-center text-sm text-slate">© {year} Geology Concepts. All rights reserved.</div>
+  <div class="relative border-t border-white/5 py-6 text-sm text-slate">
+    <div class="wrap flex flex-col items-center justify-between gap-4 text-center md:flex-row">
+      <p>© {year} Geology Concepts. All rights reserved.</p>
+      <nav aria-label="Legal" class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {legalPages.map((p) => <a class="hover:text-sky" href={p.href}>{p.label}</a>)}
+      </nav>
+    </div>
+  </div>
 </footer>

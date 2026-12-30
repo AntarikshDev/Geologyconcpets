@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import Fact from '@/components/legal/Fact.astro';
+import { legal, legalPending, legalPages } from '@/data/legal';
+interface Props {
+  name: string; title: string; accent: string; lead: string; description: string;
+  sections: { id: string; label: string }[];
+}
+const { name, title, accent, lead, description, sections } = Astro.props;
+const path = Astro.url.pathname;
+---
+<Base title={name} description={description} noindex={legalPending} breadcrumbs={[{ name, url: path }]}>
+  <PageHero eyebrow="The ground rules" title={title} accent={accent} lead={lead}>
+    <p class="mt-5 text-slate">Effective from <Fact value={legal.effectiveDate} missing="effective date" /></p>
+  </PageHero>
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+    <aside class="lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:self-start lg:overflow-y-auto">
+      <nav aria-label="On this page">
+        <p class="eyebrow mb-3">On this page</p>
+        <ol class="space-y-1.5 text-slate">
+          {sections.map((s, i) => <li><a class="inline-block py-0.5 hover:text-sky" href={`#${s.id}`}>{i + 1}. {s.label}</a></li>)}
+        </ol>
+      </nav>
+      <nav aria-label="Policies" class="mt-8 hidden lg:block">
+        <p class="eyebrow mb-3">Our policies</p>
+        <ul class="space-y-1.5 text-slate">
+          {legalPages.map((p) => <li><a class:list={['hover:text-sky', p.href === path && 'text-quartz']} aria-current={p.href === path ? 'page' : undefined} href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+    <article class="prose-rock legal max-w-3xl text-lg"><slot /></article>
+  </div>
+  <style is:global>
+    .legal > h2:first-child { margin-top: 0; }
+    .legal h3 { font-weight: 650; margin: 1.5rem 0 .5rem; }
+    .legal ul { margin: 0 0 1rem; }
+    .legal li { line-height: 1.7; }
+    .legal a { color: var(--color-sky); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  </style>
+</Base>

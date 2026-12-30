@@ -1,0 +1,87 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import Fact from '@/components/legal/Fact.astro';
+import GrievanceContact from '@/components/legal/GrievanceContact.astro';
+import { legal } from '@/data/legal';
+import { site } from '@/data/site';
+const s = [
+  { id: 'about', label: 'Who we are' },
+  { id: 'eligibility', label: 'Who can enrol' },
+  { id: 'account', label: 'Your account' },
+  { id: 'courses', label: 'Courses and classes' },
+  { id: 'payment', label: 'Prices and payment' },
+  { id: 'refunds', label: 'Cancellations and refunds' },
+  { id: 'content', label: 'Study material and copyright' },
+  { id: 'conduct', label: 'Conduct' },
+  { id: 'results', label: 'Results and exam information' },
+  { id: 'links', label: 'Other websites and services' },
+  { id: 'liability', label: 'Our responsibility to you' },
+  { id: 'law', label: 'Governing law' },
+  { id: 'changes', label: 'Changes to these terms' },
+  { id: 'contact', label: 'Complaints and contact' },
+];
+---
+<Legal name="Terms and Conditions" title="Terms and" accent="conditions." lead="The rules for using our website, our learning platform, our courses and our handbooks." description="Terms and Conditions for the Geology Concepts website, learning platform, live and recorded courses, test series and Geo-Guide handbooks." sections={s}>
+  <h2 id="about">1. Who we are</h2>
+  <p>Geology Concepts is run by <Fact value={legal.entity} missing="registered business name" />, with its address at <Fact value={legal.address} missing="registered business address" />. In these terms, "we" and "us" mean this business, and "you" means anyone who uses our services.</p>
+  <p>These terms cover geologyconcepts.com, our learning platform at <a href={site.lms}>learn.geologyconcepts.com</a>, our online and classroom courses, our test series and our handbooks. By using them you agree to these terms. If you do not agree, please do not use them.</p>
+
+  <h2 id="eligibility">2. Who can enrol</h2>
+  <p>You can buy a course yourself if you are 18 or older. If you are under 18, a parent or guardian must agree to these terms and make the purchase for you.</p>
+
+  <h2 id="account">3. Your account</h2>
+  <ul>
+    <li>Give us correct details when you sign up, and keep them up to date.</li>
+    <li>Your account is for you alone. Do not share your login or let someone else study from it.</li>
+    <li>Keep your password and one-time codes private. Tell us at once if you think someone else has used your account.</li>
+  </ul>
+
+  <h2 id="courses">4. Courses and classes</h2>
+  <ul>
+    <li>What a course includes, its price and how long you have access are shown on its page in the course store. Your access ends when that period ends.</li>
+    <li>We may need to change a class time, a teacher or the order of topics. We will tell enrolled students about changes that affect them.</li>
+    <li>You need a suitable device and a stable internet connection for online classes and videos.</li>
+    <li>The free demo is for trying our teaching. It does not reserve a place on a paid course.</li>
+  </ul>
+
+  <h2 id="payment">5. Prices and payment</h2>
+  <p>Prices are in Indian rupees. You see the total, including any tax, before you pay. Online payments are handled by Razorpay, and we do not store your card number, CVV or UPI PIN. Your enrolment is confirmed once the payment succeeds.</p>
+  <p>If a price is shown wrongly because of an obvious mistake, we will contact you. You can then pay the correct price or cancel for a full refund.</p>
+
+  <h2 id="refunds">6. Cancellations and refunds</h2>
+  <p>Our <a href="/refund-policy/">Refund Policy</a> explains when you can cancel and what is refunded. It is part of these terms.</p>
+
+  <h2 id="content">7. Study material and copyright</h2>
+  <p>The videos, notes, diagrams, tests, handbooks and simulations belong to us or to the people who licensed them to us. When you enrol, you may use them for your own study during your access period. You may not:</p>
+  <ul>
+    <li>record, download, copy or screenshot classes or videos, unless we provide a download option;</li>
+    <li>share, sell, upload or publish our material, including in Telegram or WhatsApp groups;</li>
+    <li>use our material to teach or to build a competing course;</li>
+    <li>try to get around the security of the platform.</li>
+  </ul>
+
+  <h2 id="conduct">8. Conduct</h2>
+  <p>Treat teachers and other students with respect in classes, chats and discussions. Do not harass anyone, post unlawful or misleading content, cheat in tests or disrupt a class.</p>
+  <p>If you seriously or repeatedly break these terms, we may suspend or close your account. We will tell you why, and you can ask us to review the decision using the contact details below.</p>
+
+  <h2 id="results">9. Results and exam information</h2>
+  <p>We teach concepts and help you prepare. We cannot promise a rank, a selection, admission or a job. The results we show are those of individual students, and yours will depend on your own work and on the exam.</p>
+  <p>Exam dates, patterns and eligibility rules can change. Always check the official exam website before you act on them. We are not connected with the bodies that conduct these exams.</p>
+
+  <h2 id="links">10. Other websites and services</h2>
+  <p>We link to services such as WhatsApp, Telegram, YouTube and official exam sites. They have their own terms, and we do not control them.</p>
+
+  <h2 id="liability">11. Our responsibility to you</h2>
+  <p>We work to keep our services accurate and available, but we cannot promise they will never have errors or interruptions. We are not responsible for losses caused by things outside our reasonable control, such as a power or internet failure.</p>
+  <p>Nothing in these terms takes away your rights under the Consumer Protection Act, 2019 or any other law that cannot be excluded.</p>
+
+  <h2 id="law">12. Governing law</h2>
+  <p>Indian law applies to these terms. Disputes go to the courts of <Fact value={legal.courts} missing="city for legal disputes" />. This does not stop you from going to a consumer commission that the law allows you to use.</p>
+
+  <h2 id="changes">13. Changes to these terms</h2>
+  <p>We may update these terms, and will change the date at the top when we do. A change will not reduce what you were promised for a course you have already paid for.</p>
+
+  <h2 id="contact">14. Complaints and contact</h2>
+  <p>For any question or complaint, contact our grievance officer:</p>
+  <GrievanceContact />
+</Legal>
