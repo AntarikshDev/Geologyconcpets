@@ -1,0 +1,12 @@
+---
+import Fact from './Fact.astro';
+import { legal } from '@/data/legal';
+import { site } from '@/data/site';
+---
+<ul>
+  <li>Name: <Fact value={legal.grievanceOfficer} missing="name of the grievance officer" /></li>
+  <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+  <li>Phone and WhatsApp: <a href={site.phoneHref}>{site.phone}</a></li>
+  <li>Address: <Fact value={legal.address} missing="registered business address" /></li>
+</ul>
+<p>We acknowledge complaints within 48 hours and aim to resolve them within one month of receiving them.</p>

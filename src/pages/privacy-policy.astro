@@ -1,0 +1,94 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import Fact from '@/components/legal/Fact.astro';
+import GrievanceContact from '@/components/legal/GrievanceContact.astro';
+import { legal } from '@/data/legal';
+import { site } from '@/data/site';
+const s = [
+  { id: 'who', label: 'Who is responsible' },
+  { id: 'collect', label: 'What we collect' },
+  { id: 'use', label: 'How we use it' },
+  { id: 'share', label: 'Who we share it with' },
+  { id: 'storage', label: 'Cookies and browser storage' },
+  { id: 'keep', label: 'How long we keep it' },
+  { id: 'security', label: 'Security' },
+  { id: 'rights', label: 'Your choices and rights' },
+  { id: 'children', label: 'Students under 18' },
+  { id: 'toppers', label: 'Student results and photos' },
+  { id: 'changes', label: 'Changes to this policy' },
+  { id: 'contact', label: 'Complaints and contact' },
+];
+---
+<Legal name="Privacy Policy" title="Your data," accent="in plain words." lead="What we collect about you, why we need it, who helps us handle it, and how to have it corrected or deleted." description="How Geology Concepts collects, uses, shares and protects your personal data on its website and learning platform, and how to have it corrected or deleted." sections={s}>
+  <h2 id="who">1. Who is responsible</h2>
+  <p>Geology Concepts, run by <Fact value={legal.entity} missing="registered business name" />, decides how your data is used. This policy covers geologyconcepts.com and our learning platform at <a href={site.lms}>learn.geologyconcepts.com</a>.</p>
+
+  <h2 id="collect">2. What we collect</h2>
+  <h3>When you ask for a free demo or contact us</h3>
+  <p>The demo form asks for your name, mobile number, email address, target exam, preferred class format and, if you choose, how you found us. If you message, call or email us, we also have what you send us.</p>
+  <h3>When you use the learning platform</h3>
+  <ul>
+    <li><strong>Account and profile:</strong> your name, email, mobile number, city and state, college or institute, and any photo or other details you add.</li>
+    <li><strong>Learning activity:</strong> your enrolments, progress, test answers and scores, reviews and discussion posts.</li>
+    <li><strong>Orders:</strong> your billing name, address, email and mobile number, GST number if you give one, what you bought, and the payment reference and status. Razorpay collects your card, UPI or bank details. We do not store them.</li>
+    <li><strong>Device and security data:</strong> your IP address, the approximate location and internet provider it points to, your browser and device, login sessions and the pages or features you use.</li>
+  </ul>
+  <h3>When you browse this website</h3>
+  <p>Our hosting provider, Cloudflare, handles technical data such as your IP address and browser type to deliver the site and protect it.</p>
+
+  <h2 id="use">3. How we use it</h2>
+  <ul>
+    <li>To arrange your demo and answer your questions by phone, WhatsApp or email.</li>
+    <li>To create your account, send login codes, run classes and tests, and show your progress.</li>
+    <li>To take payments, issue invoices, handle refunds and meet tax and legal duties.</li>
+    <li>To send class reminders and service messages.</li>
+    <li>To prevent account sharing, fraud and attacks, and to fix problems.</li>
+  </ul>
+  <p>We use your data with your consent, or where the law otherwise allows or requires it. We do not sell it.</p>
+
+  <h2 id="share">4. Who we share it with</h2>
+  <p>We share only what each provider needs to do its job for us:</p>
+  <ul>
+    <li><strong>Payments:</strong> Razorpay.</li>
+    <li><strong>Live classes:</strong> Zoom.</li>
+    <li><strong>Hosting, files and video:</strong> cloud providers including Cloudflare and Bunny.</li>
+    <li><strong>Emails, codes and notifications:</strong> messaging providers including MSG91 and Google.</li>
+    <li><strong>Security:</strong> a service that estimates a location from an IP address.</li>
+  </ul>
+  <p>If you contact us on WhatsApp, Telegram or another social platform, that company also handles your data under its own policy. We may also share data with our accountants or legal advisers, or with authorities when the law requires it.</p>
+  <p>Some of these providers may process data outside India.</p>
+
+  <h2 id="storage">5. Cookies and browser storage</h2>
+  <p>This website saves your Daily Quiz streak and results in your own browser. They are not sent to us, and you can remove them by clearing your browser's site data. We do not use advertising cookies on this website.</p>
+  <p>The learning platform needs cookies or similar storage to keep you logged in.</p>
+
+  <h2 id="keep">6. How long we keep it</h2>
+  <p>We keep your data for as long as we need it for the purposes above. That usually means while you have an account or an open enquiry. We keep order, invoice and payment records, and certain logs, for longer where tax or other laws require it. After that we delete the data or remove what identifies you.</p>
+
+  <h2 id="security">7. Security</h2>
+  <p>We use measures such as encrypted connections and restricted access to protect your data. No system is completely secure. If a breach affects your personal data, we will inform you and the authorities as the law requires.</p>
+
+  <h2 id="rights">8. Your choices and rights</h2>
+  <p>You can ask us to:</p>
+  <ul>
+    <li>tell you what data we hold about you and who we have shared it with;</li>
+    <li>correct, complete or update it;</li>
+    <li>delete it, unless we must keep it by law;</li>
+    <li>stop using it, by withdrawing your consent;</li>
+    <li>record someone you nominate to use these rights if you die or cannot act yourself.</li>
+  </ul>
+  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> from your registered address. We may check your identity first. If you withdraw consent we need to run your account, we may not be able to keep providing the course. If you are not satisfied with our reply, you can complain to the Data Protection Board of India once its complaint process applies to your case.</p>
+
+  <h2 id="children">9. Students under 18</h2>
+  <p>Our courses are mainly for college students and graduates. If you are under 18, please ask a parent or guardian to contact us and give consent before you share any details. If you believe a child has given us data without that consent, tell us and we will delete it.</p>
+
+  <h2 id="toppers">10. Student results and photos</h2>
+  <p>We publish the names, photos, exam results and words of some of our students. If you are featured and want something corrected or removed, email us and we will do it.</p>
+
+  <h2 id="changes">11. Changes to this policy</h2>
+  <p>We will update this page and the date at the top when our practices change. If a change is significant, we will also tell students with an account.</p>
+
+  <h2 id="contact">12. Complaints and contact</h2>
+  <p>For privacy questions, requests or complaints, contact our grievance officer:</p>
+  <GrievanceContact />
+</Legal>

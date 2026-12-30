@@ -1,0 +1,53 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import Fact from '@/components/legal/Fact.astro';
+import GrievanceContact from '@/components/legal/GrievanceContact.astro';
+import { legal } from '@/data/legal';
+import { site } from '@/data/site';
+const s = [
+  { id: 'courses', label: 'Courses and test series' },
+  { id: 'handbooks', label: 'Handbooks' },
+  { id: 'delivery', label: 'Handbook delivery' },
+  { id: 'our-side', label: 'If something goes wrong on our side' },
+  { id: 'request', label: 'How to ask for a refund' },
+  { id: 'timeline', label: 'When you get your money' },
+  { id: 'contact', label: 'Complaints and contact' },
+];
+---
+<Legal name="Refund Policy" title="Refunds and" accent="cancellations." lead="When you can cancel a course or a handbook order, what is refunded, and how to ask." description="Refund and cancellation policy for Geology Concepts courses, test series and Geo-Guide handbooks: what is refunded, how to ask and how long it takes." sections={s}>
+  <p>This policy covers purchases from Geology Concepts, run by <Fact value={legal.entity} missing="registered business name" />. The free demo costs nothing, so we suggest you try it before you enrol.</p>
+
+  <h2 id="courses">1. Courses and test series</h2>
+  <p><Fact value={legal.courseRefund} missing="cancellation period and refund amount for live, classroom and recorded courses and test series" /></p>
+
+  <h2 id="handbooks">2. Handbooks</h2>
+  <p><Fact value={legal.handbookRefund} missing="cancellation and return rule for handbooks" /></p>
+
+  <h2 id="delivery">3. Handbook delivery</h2>
+  <p><Fact value={legal.handbookDelivery} missing="how handbooks are delivered and how long it takes" /></p>
+
+  <h2 id="our-side">4. If something goes wrong on our side</h2>
+  <p>Whatever the rules above say, contact us and we will put it right if:</p>
+  <ul>
+    <li>you were charged twice for the same order, or charged for an order that failed;</li>
+    <li>we cancelled a course you paid for and did not provide it;</li>
+    <li>a handbook arrived damaged, had pages missing or was the wrong item.</li>
+  </ul>
+  <p>We will refund an extra or failed charge, and the fee for any part of a course we did not provide. For a faulty or wrong handbook, we will replace it or refund it. This policy does not limit your rights under the Consumer Protection Act, 2019.</p>
+
+  <h2 id="request">5. How to ask for a refund</h2>
+  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> from your registered address with:</p>
+  <ul>
+    <li>your name and registered mobile number;</li>
+    <li>the course or handbook, and the order or payment ID;</li>
+    <li>the reason, with photos if a handbook is damaged or wrong.</li>
+  </ul>
+  <p>Never send us your card number, CVV, UPI PIN or one-time codes. We do not need them for a refund.</p>
+
+  <h2 id="timeline">6. When you get your money</h2>
+  <p><Fact value={legal.refundTimeline} missing="number of days to send an approved refund" /> Refunds go back to the payment method you used. Your bank may take a few more days to show the amount.</p>
+
+  <h2 id="contact">7. Complaints and contact</h2>
+  <p>If you are unhappy with a refund decision, contact our grievance officer:</p>
+  <GrievanceContact />
+</Legal>
