@@ -11,7 +11,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // The Google Ads landing page is reached only from ads, so it stays out of the sitemap.
+      filter: (page) => !page.includes('/404') && !page.includes('/free-geology-demo/'),
       changefreq: 'weekly',
     }),
   ],

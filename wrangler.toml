@@ -13,6 +13,9 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 run_worker_first = ["/api/*"]
 
+# Form leads go to a Google Sheet through the web app in google-sheets/leads.gs. Its URL is a secret, so it is
+# not in this file: add SHEET_WEBHOOK_URL in the dashboard (Worker > Settings > Variables and Secrets). See DEPLOY.md.
+
 # Demo form emails go to admin@geologyconcepts.com through Cloudflare Email Service.
 # One-time setup: onboard geologyconcepts.com in Cloudflare Email Service (Compute > Email Service),
 # so the site can send from website@geologyconcepts.com.
